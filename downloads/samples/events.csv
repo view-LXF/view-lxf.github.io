@@ -1,0 +1,6 @@
+time_utc,source,level,task_id,message
+2026-05-16T02:09:00Z,StudyBackup,INFO,B17,Started
+2026-05-16T02:10:00Z,StudyBackup,WARN,B17,Destination unavailable
+2026-05-16T02:10:30Z,Calendar,INFO,C24,Saved
+2026-05-16T02:12:00Z,StudyBackup,INFO,B17,Destination available
+2026-05-16T02:13:00Z,StudyBackup,INFO,B17,Copy completed

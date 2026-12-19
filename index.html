@@ -2,112 +2,72 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="网安灯塔，提供网络基础入门课、软件安装教程、个人防护案例与自测练习。收录 VMware Workstation、Wireshark、Docker 等软件官网和 security-fix 下载。">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="网安灯塔提供常用软件官网、安装教程、网络安全入门课程、单篇 PDF 讲义、练习文件和本地实用工具。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
-  <title>网安灯塔 · 网络安全导航</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <title>网安灯塔 · 工具与学习资料</title>
+  <link rel="icon" href="assets/mark.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-  <script defer src="assets/icons.js"></script>
-  <script defer src="catalog.js"></script>
-  <script defer src="lessons.js"></script>
-  <script defer src="tools.js"></script>
-  <script defer src="app.js"></script>
+  <script src="theme.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="assets/icons.js?v=3"></script>
+  <script defer src="catalog.js?v=3"></script>
+  <script defer src="samples.js?v=3"></script>
+  <script defer src="lessons.js?v=3"></script>
+  <script defer src="tools.js?v=3"></script>
+  <script defer src="shell.js?v=3"></script>
+  <script defer src="harbor.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
-<body>
-  <header class="hero">
-    <div class="topbar">
-      <h1><a class="wordmark" href="./" aria-label="网安灯塔首页"><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg>网安灯塔</a></h1>
-      <div class="actions">
-        <a class="icon-button" href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看源码" aria-label="在 GitHub 查看源码"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <button class="icon-button" id="theme" aria-label="切换夜间模式"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-        <button type="button" class="add-button" id="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>添加网址</button>
-      </div>
+<body class="workspace">
+  <script src="intro.js?v=3"></script>
+  <a href="#main" class="skip-main">跳到正文</a>
+  <noscript>请启用 JavaScript 使用目录或<a href="downloads/security-fix.zip" download>下载 security-fix</a>。</noscript>
+  <div id="veil" hidden></div>
+  <aside id="sidebar" aria-label="主导航">
+    <div class="brand-row"><a href="./" class="brand" aria-label="网安灯塔首页"><img src="assets/mark.svg?v=3" width="33" height="33" alt=""><span>网安灯塔</span></a>
+      <button type="button" class="icon-button" id="dismiss-nav" aria-label="收起菜单" title="收起菜单"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="centerpiece">
-      <time id="clock" aria-label="当前时间"></time>
-      <div id="date"></div>
-      <form id="search" role="search" autocomplete="off">
-        <label class="provider">
-          <svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>
-          <span id="provider-name">站内</span>
-          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    <nav id="categories" aria-label="资源分类"></nav>
+    <div class="side-footer">
+      <button id="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>显示设置</span></button>
+      <button id="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>关于本站</span></button>
+    </div>
+  </aside>
+  <div class="canvas">
+    <header class="toolbar">
+      <button type="button" class="icon-button" id="toggle-nav" aria-label="展开或收起导航" title="展开或收起导航"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="small-brand" href="./" aria-label="网安灯塔首页"><img src="assets/mark.svg?v=3" alt="" width="29" height="29">网安灯塔</a>
+      <form role="search" id="search" autocomplete="off">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="query" type="search" placeholder="搜索工具、教程、练习文件" aria-label="搜索工具、教程、练习文件" maxlength="200" spellcheck="false">
+        <kbd id="shortcut">/</kbd>
+        <button type="button" class="icon-button" id="clear" aria-label="清空搜索" title="清空搜索"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <label class="scope"><span id="provider-name">站内</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
           <select id="engine" aria-label="选择搜索范围">
             <option value="local">站内</option><option value="baidu">百度</option>
             <option value="bing">必应</option><option value="google">Google</option>
           </select>
         </label>
-        <input id="query" type="search" aria-label="搜索资源" maxlength="200" placeholder="搜索网站、工具或关键词" spellcheck="false" enterkeyhint="search">
-        <button type="button" class="icon-button" id="clear" aria-label="清空搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-        <button id="go" type="submit" aria-label="搜索"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button id="go" type="submit" aria-label="搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </form>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <nav aria-label="资源分类" id="categories"></nav>
-    <nav id="academy" aria-label="新手学堂" hidden>
-      <a class="academy-title" href="learn.html"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>新手学堂<span id="course-total"></span></a>
-      <div id="course-links"></div>
-      <a class="academy-start" href="learn.html"><span id="resume">开始学习</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-    </nav>
-    <div id="results" hidden>
-      <span id="result-count" role="status"></span>
-      <button class="text-button" id="back">退出搜索</button>
-    </div>
-    <section aria-label="导航资源" id="grid"></section>
-    <section id="software-index" aria-label="软件工具速查" hidden></section>
-    <p id="footnote" class="hint" hidden></p>
-    <noscript><p><a class="text-button" href="downloads/security-fix.zip" download>下载 security-fix.zip</a></p>启用 JavaScript 后可浏览其他资源和使用本地工具。</noscript>
-  </main>
-  <footer class="wrap">
-    <span>© <span id="year"></span> 网安灯塔</span>
-    <button id="about" class="text-button">关于本站</button>
-  </footer>
-  <button id="jump-up" class="icon-button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" class="icon"><use href="#i-arrow-up"/></svg></button>
-
-  <template id="skill-template">
-    <article class="package" aria-labelledby="skill-title">
-      <div class="package-art" aria-hidden="true">
-        <svg viewBox="0 0 108 100" fill="none">
-          <defs>
-            <linearGradient id="folder-fill" x1="0" y1="0" x2="0.4" y2="1">
-              <stop stop-color="#50BDFF"/><stop offset="1" stop-color="#1668ED"/>
-            </linearGradient>
-            <linearGradient id="shield-fill" x1="0" y1="0" x2="0.4" y2="1">
-              <stop stop-color="#47DFCA"/><stop offset="1" stop-color="#09A698"/>
-            </linearGradient>
-          </defs>
-          <path fill="#1460D3" d="M8 27q0-8 8-8h20l10 10h40q7 0 7 7v41H8Z"/>
-          <g transform="rotate(-8 55 40)">
-            <rect x="23" y="10" width="57" height="65" rx="6" fill="white" stroke="#ABCDEE"/>
-            <path stroke="#95BCF9" stroke-width="4" stroke-linecap="round" d="M34 21h24m-24 9h35m-35 9h26"/>
-          </g>
-          <path fill="url(#folder-fill)" d="M5 47q-1-7 7-7h77q8 0 7 8l-5 30q-1 7-9 7H20q-8 0-9-7Z"/>
-          <path d="m33 55-8 7 8 7m14-14 8 7-8 7m-4-17-6 20" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/>
-          <path d="M82 48c5 4 12 7 20 8v11q0 18-20 27-20-9-20-27V56q12-1 20-8Z" stroke="#E5F9FF" stroke-width="3" fill="url(#shield-fill)" stroke-linejoin="round"/>
-          <path d="m73 70 6 6 12-13" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
+      <div class="actions">
+        <a class="icon-button repo" href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <div class="themes" role="group" aria-label="切换显示模式">
+          <button type="button" class="icon-button" id="day" aria-label="浅色模式" title="浅色模式"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button><button type="button" class="icon-button" id="night" aria-label="深色模式" title="深色模式"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+        <button type="button" class="primary" id="add" aria-label="添加网址"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>添加网址</span></button>
       </div>
-      <div class="package-title">
-        <h2 id="skill-title" class="name">security-fix</h2>
-        <span>Codex Skill</span>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="content">
+        <div id="primary"></div>
+        <aside id="support" aria-label="学习进度与快捷链接"></aside>
       </div>
-      <p class="package-summary">整理已知安全修复工单，核对 JUnit 测试结果，生成中文交接报告。</p>
-      <div class="package-links">
-        <button class="text-button" id="skill-manual" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#i-book-open"/></svg>安装与使用</button>
-        <button class="text-button" id="skill-verify" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#i-shield-check"/></svg>校验下载文件</button>
-      </div>
-      <div class="package-actions">
-        <a class="primary" href="downloads/security-fix.zip" id="skill-download" download="security-fix.zip" aria-label="下载 security-fix ZIP"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>下载 ZIP</a>
-        <span>21.9 KiB · 9 个文件</span>
-      </div>
-    </article>
-  </template>
-
+    </main>
+  </div>
+  <button type="button" class="icon-button" id="jump-up" aria-label="返回顶部" title="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
   <dialog id="skill-dialog" aria-labelledby="manual-title">
     <div class="dialog-head">
       <h2 id="manual-title">安装与使用 security-fix</h2>
@@ -115,6 +75,10 @@
     </div>
     <div class="form-stack information">
       <p>这个 Skill 用于跟进已有的安全修复工单。随包的 Python 脚本可以核对本地测试报告，记录修复进度。</p>
+      <div class="form-actions">
+        <a class="primary" href="downloads/security-fix.zip" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 security-fix.zip</a>
+        <button type="button" class="text-button" id="manual-check">校验文件</button>
+      </div>
       <ol class="install-steps">
         <li>解压 <strong>security-fix.zip</strong>，检查里面的说明和脚本。</li>
         <li>把整个 <strong>security-fix</strong> 文件夹放到项目根目录的 <code>.agents/skills/</code> 下。确认文件路径为 <code>.agents/skills/security-fix/SKILL.md</code>。</li>
@@ -128,7 +92,6 @@
       <a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">查看 Codex 官方安装说明</a>
     </div>
   </dialog>
-
   <dialog id="bookmark-dialog" aria-labelledby="bookmark-title">
     <div class="dialog-head">
       <h2 id="bookmark-title">添加网址</h2>
@@ -157,22 +120,36 @@
       </div>
     </div>
   </dialog>
-  <dialog id="tool-dialog" aria-labelledby="tool-title">
+      <dialog id="tool-dialog" aria-labelledby="tool-title">
     <div class="dialog-head">
       <h2 id="tool-title"></h2>
       <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="tool-body"></div>
   </dialog>
-  <dialog id="about-dialog" aria-labelledby="about-title">
-    <div class="dialog-head">
-      <h2 id="about-title">关于网安灯塔</h2>
-      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <dialog id="sample-preview" aria-labelledby="sample-title">
+    <div class="dialog-head"><h2 id="sample-title"></h2><button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p class="hint" id="sample-meta"></p>
+    <pre class="file-source" tabindex="0"></pre>
+    <div id="related"></div>
+    <div class="form-actions end"><button class="secondary close">关闭</button>
+      <a class="primary" id="download-file" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载文件</a>
     </div>
+  </dialog>
+  <dialog id="preferences" aria-labelledby="pref-title">
+    <div class="dialog-head"><h2 id="pref-title">显示设置</h2><button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="form-stack">
+      <label class="pref-line">打开网站时播放动画<input id="enable-intro" type="checkbox"></label>
+      <p class="hint" id="motion-description">首次打开标签页或刷新时播放，站内切换不会重复。可随时按 Esc 跳过。</p>
+      <div class="form-actions"><button class="secondary" id="replay"><svg class="icon" aria-hidden="true"><use href="#i-circle-play"/></svg>重播动画</button><button class="primary close">完成</button></div>
+    </div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-head"><h2 id="about-title">关于网安灯塔</h2><button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="form-stack information">
-      <p>这里收集网络安全学习和日常防护资源。点卡片上的星星即可收藏，点「添加网址」可保存自己的链接。</p>
-      <p>按 / 聚焦搜索框，按 Esc 退出搜索。站内搜索会查找所有分类和个人网址。选择其他搜索引擎后，提交的关键词会发给所选服务。</p>
-      <p>收藏、个人网址、学习进度和显示模式只保存在当前浏览器，不跨设备同步。清除本站数据后会丢失。四个小工具都在本地运行。</p>
+      <p>软件入口指向官方站点。课程可以直接阅读或单篇下载，练习文件均为虚构示例。</p>
+      <p>在工作台按 / 开始站内搜索，按 Esc 退出。换用外部搜索后，只有主动提交时才会将关键词交给所选服务。</p>
+      <p>收藏、个人网址、学习进度和显示偏好保存在当前浏览器。清除站点数据后会丢失。四个小工具都在本机运行。</p>
       <a href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
     </div>
   </dialog>

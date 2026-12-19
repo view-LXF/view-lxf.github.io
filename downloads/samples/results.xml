@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Profile" tests="4" failures="0" errors="0" skipped="1">
+  <testcase classname="Profile" name="save_display_name"/>
+  <testcase classname="Profile" name="save_avatar"/>
+  <testcase classname="Profile" name="load_avatar"/>
+  <testcase classname="Profile" name="remove_avatar">
+    <skipped message="Fixture not available"/>
+  </testcase>
+</testsuite>

@@ -1,35 +1,35 @@
 # 网安灯塔
 
-[打开网站](https://view-lxf.github.io/)
+[工作台](https://view-lxf.github.io/) · [学习资料](https://view-lxf.github.io/#learn) · [练习文件](https://view-lxf.github.io/#samples) · [下载中心](https://view-lxf.github.io/#downloads)
 
-一个中文网络安全导航站，收录安全资讯、入门课程、防护指南和标准规范。使用原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布。
+一个中文网络安全导航站，收录软件官方入口、入门课程、实用工具、日常防护指南和标准规范。使用原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布。
 
-## 新手学堂
+## 按篇使用资料
 
-[课程目录](https://view-lxf.github.io/#learn) · [开始或继续学习](https://view-lxf.github.io/learn.html) · [学习手册 PDF](https://view-lxf.github.io/downloads/study-guide.pdf) · [练习包 ZIP](https://view-lxf.github.io/downloads/study-examples.zip)
+在课程列表点击标题即可阅读。点击该行的 PDF 按钮，只下载本课的一页讲义，含步骤、自测、解析和相关链接。每份练习文件都可以分别查看和下载。
 
-| 章节 | 课程内容 |
+| 分类 | 内容 |
 | --- | --- |
-| [基础入门](https://view-lxf.github.io/learn.html#basics) | 从网址和 HTTPS 开始，了解账号保护、权限、更新、文件校验、备份和日志 |
-| [安装教程](https://view-lxf.github.io/learn.html#install) | 7-Zip、Firefox、Chrome、Edge、KeePassXC、Bitwarden、微软身份验证器与 Duplicati |
-| [案例练习](https://view-lxf.github.io/learn.html#practice) | 消息核实、图片隐私、文件恢复、头像上传、附件授权、日志脱敏和回归验收 |
+| [基础入门](https://view-lxf.github.io/#learn/basics) | 网页与 HTTPS、账号保护、应用权限、文件校验、备份与日志 |
+| [安装教程](https://view-lxf.github.io/#learn/install) | 7-Zip、Firefox、Chrome、Edge、KeePassXC、Bitwarden、微软身份验证器和 Duplicati |
+| [案例练习](https://view-lxf.github.io/#learn/practice) | 消息核实、图片隐私、文件还原、头像上传规则、附件授权、日志脱敏和回归验收 |
+| [练习文件](https://view-lxf.github.io/#samples) | 两版示例笔记、校验清单、事件记录、日志、JUnit 报告和单文件解压示例 |
 
-每章 8 课，每课末尾有一道自测。答对后记录完成状态，点击“继续学习”进入第一节未完成的课。案例可先独立作答，再展开参考答案。清除学习进度只影响课程记录。
+每章 8 课。答对自测题后自动记录进度，[继续学习](https://view-lxf.github.io/learn.html) 会打开第一节未完成的课。可以在阅读页左侧目录清除学习进度，收藏不受影响。
 
-29 页手册含可点击目录、每课自测题和分章解析。练习包收录两版虚构笔记、事件记录、日志片段、JUnit 报告、文件校验表和说明。解压到空文件夹即可阅读。可从[文件校验](https://view-lxf.github.io/learn.html#hash-check)和[报告解读](https://view-lxf.github.io/learn.html#read-tests)开始练习。
+以[读懂一条事件记录](https://view-lxf.github.io/learn.html#event-time)为例，可以单独打开[这一课的 PDF](https://view-lxf.github.io/downloads/lessons/event-time.pdf)，或直接获取[事件样本](https://view-lxf.github.io/downloads/samples/events.csv)。练习数据均为虚构内容。
 
-下载文件的 SHA-256 校验值如下。
+## 界面
 
-```text
-00401cdf8ebd690c690095770dce957a32984ef3b704bc40e04c20d44c355358  study-guide.pdf
-7ec02c786fbb60bbb5b25117e8249de35dffc9e14d3a40545193ce0252c51ef9  study-examples.zip
-```
+- 顶栏的太阳和月亮用于随时切换浅色、深色。首次访问使用深色，之后沿用上一次选择。
+- 初次打开页面或刷新时会播放短动画。点击画面或按 Esc 可以跳过。在侧栏「显示设置」里可以关闭或重播。系统选择减少动态效果时将跳过自动播放。
+- 左上角按钮可展开或收起导航。在手机阅读时点击「目录」可以切换章节。
 
 ## 下载中心
 
 [访问下载中心](https://view-lxf.github.io/#downloads) · [下载 security-fix.zip](https://view-lxf.github.io/downloads/security-fix.zip)
 
-在首页「软件工具速查」直接打开工具官网，或在下载中心按用途筛选。分类地址可单独分享。
+在下载中心按用途筛选软件，点名称进入产品官网或文档，有安装教程的条目会显示单独入口。分类地址可单独分享。
 
 | 分类 | 部分工具 |
 | --- | --- |
@@ -43,7 +43,7 @@
 
 ## 安全修复与回归验证
 
-**security-fix** 是用于跟进已知安全修复工单的 Codex Skill。它可以对照 JUnit XML 核实测试结果，记录进度并生成中文交接报告。下载包内含 9 个文件，大小为 22,434 字节。在下载中心点「校验下载文件」可在本机比对 ZIP 原文件。
+**security-fix** 是用于跟进已知安全修复工单的 Codex Skill。它可以对照 JUnit XML 核实测试结果，记录进度并生成中文交接报告。下载包内含 9 个文件，大小为 22,434 字节。在下载中心点「校验文件」可在本机比对 ZIP 原文件。
 
 ```text
 6d7a990dea6a933d9695e6c802411214610244c24b65ad3ec5700f2942cd7772  security-fix.zip
@@ -70,11 +70,11 @@
 ['example', '示例站点', '一句话简介', 'globe', 'https://example.org/', '关键词']
 ```
 
-要在首页推荐某个条目，将它的 ID 加入 `featured` 列表。公开目录只放可公开分享的链接，个人链接可在网页内添加。
+要在首页推荐某个条目，在 `featured` 中添加由条目 ID 和简短显示名组成的一对值。公开目录只放可公开分享的链接，个人链接可在网页内添加。
 
-软件条目在 `softwareGroups` 中维护，在搜索词后加上“产品官网”“官方下载”或“使用文档”等入口类型。首页索引、分类数量和搜索列表会自动更新。
+软件条目在 `softwareGroups` 中维护，在搜索词后加上“产品官网”“官方下载”或“使用文档”等入口类型。分类数量和搜索列表会自动更新。
 
-[lessons.js](lessons.js) 提供课程正文、题目、解析和资料链接。每课使用唯一的 `id` 生成可分享地址与收藏记录。安装教程的 `app` 对应软件条目 ID。课程更新后请同步更新离线手册及相关校验值。
+[lessons.js](lessons.js) 提供课程正文、题目、解析和资料链接。每课使用唯一的 `id` 生成可分享地址与收藏记录。安装教程的 `app` 对应软件条目 ID。单页讲义路径为 `downloads/lessons/<id>.pdf`。`files` 数组列出本课用到的样本文件名，文件位于 `downloads/samples/`，预览内容来自 [samples.js](samples.js)。更新课程时请同步更新对应讲义。
 
 ## 本地预览
 
@@ -82,4 +82,4 @@
 
 ## 素材
 
-日间和夜间插画由 OpenAI 图像生成工具制作。图标来自 Lucide、Simple Icons 和本站自绘图形，各品牌名称及标志归相应权利人。时钟使用 Outfit 字体。许可信息见 [图标声明](assets/NOTICE.txt) 和 [字体许可](assets/outfit-license.txt)。
+工作台插图与开场动画使用 SVG 和 CSS 绘制。图标来自 Lucide、Simple Icons 和本站自绘图形，各品牌名称及标志归相应权利人。时钟使用 Outfit 字体。许可信息见 [图标声明](assets/NOTICE.txt) 和 [字体许可](assets/outfit-license.txt)。

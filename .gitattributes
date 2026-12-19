@@ -1,0 +1,4 @@
+# Byte-exact samples for the integrity and restoration lessons.
+downloads/samples/* -text
+*.pdf binary
+*.zip binary

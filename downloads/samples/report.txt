@@ -1,0 +1,1 @@
+2026-05-16T02:10:00Z | StudyBackup 2.1 | B17 | WARN | Destination unavailable | contact=reader@example.org | file=June-family-notes.txt

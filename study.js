@@ -1,35 +1,10 @@
 (() => {
   'use strict';
+  const { $, el, icon, anchor, notify, read: list, write, fileRow, pdf, showNav } = window.beacon;
   const { tracks, lessons } = window.academy;
-  const $ = id => document.getElementById(id);
   const byId = new Map(lessons.map(l => [l.id, l]));
   const KEY = 'beacon.lessons';
   let current;
-  function el(tag, name, text) {
-    const node = document.createElement(tag);
-    if (name) node.className = name;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-  function icon(id) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const use = document.createElementNS(svg.namespaceURI, 'use');
-    svg.setAttribute('class', 'icon');
-    svg.setAttribute('aria-hidden', 'true');
-    use.setAttribute('href', '#i-' + id);
-    svg.append(use);
-    return svg;
-  }
-  function anchor(text, url, name) {
-    const link = el('a', name, text);
-    link.href = url;
-    if (url.startsWith('https://')) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.append(icon('arrow-up-right'));
-    }
-    return link;
-  }
   function number(n) { return String(n).padStart(2, '0'); }
   function temporary() { $('storage-note').textContent = '浏览器存储不可用，进度仅本页有效'; }
   function read() {
@@ -40,21 +15,6 @@
     return new Set();
   }
   let done = read();
-  function drawTheme() {
-    const dark = document.documentElement.dataset.theme === 'night';
-    const button = $('theme');
-    button.title = dark ? '切换日间模式' : '切换夜间模式';
-    button.setAttribute('aria-label', button.title);
-    button.replaceChildren(icon(dark ? 'sun' : 'moon'));
-  }
-  $('theme').onclick = () => {
-    const page = document.documentElement;
-    page.dataset.theme = page.dataset.theme === 'night' ? 'day' : 'night';
-    try { localStorage.setItem('beacon.theme', page.dataset.theme); } catch { temporary(); }
-    drawTheme();
-  };
-  drawTheme();
-
   function progress() {
     const {track, id} = current;
     $('progress').max = lessons.length;
@@ -70,7 +30,7 @@
       entry.classList.toggle('finished', finished);
       entry.setAttribute('aria-label', item.title + (finished ? '，已完成' : ''));
       entry.firstChild.replaceChildren(finished ? icon('check') : number(i + 1));
-      $('jump-lesson').options[i].textContent = (finished ? '✓ ' : '') + number(i + 1) + '  ' + item.title;
+
     }
   }
   function showOutline() {
@@ -81,15 +41,15 @@
       else tab.removeAttribute('aria-current');
     }
     $('outline').replaceChildren();
-    $('jump-lesson').replaceChildren();
+
     for (const item of track.lessons) {
       const lesson = anchor(item.title, '#' + item.id, 'chapter');
       lesson.prepend(el('span', 'chapter-number'));
       if (item.id === id) lesson.setAttribute('aria-current','page');
       $('outline').append(lesson);
-      $('jump-lesson').add(new Option(item.title, item.id));
+
     }
-    $('jump-lesson').value = id;
+
     progress();
   }
 
@@ -138,41 +98,69 @@
   $('show-answer').onclick = () => reveal($('answer').hidden);
 
   function materials() {
-    const {app, material, sample, command, refs} = current;
-    const box = $('resources');
-    box.replaceChildren();
+    const {id, app, files, sample, command, refs, track} = current;
+    $('pdf').href=pdf(id);
+    $('pdf').download=current.title+'.pdf';
+    $('pdf').title='下载本课 PDF';
+    $('resources').replaceChildren();
     if (app) {
-      const [text, url] = refs[0];
-      box.append(anchor(text, url, 'primary'));
+      const link = anchor(refs[0][0],refs[0][1],'primary');
+      link.append(icon('arrow-up-right'));
+      $('resources').append(link);
     }
-    if (material) {
-      const link = anchor('练习包', 'downloads/study-examples.zip', 'material');
-      link.download = 'study-examples.zip';
-      link.prepend(icon('download'));
-      link.append(el('span', '', material));
-      box.append(link);
-    }
+    $('files').replaceChildren(...(files || []).map(fileRow));
+    $('lesson-files').hidden=!files?.length;
     $('sample').replaceChildren();
     if (sample) {
-      const [label, content] = sample;
-      $('sample').append(el('h3', '', label), el('code', '', content));
+      const [label,content]=sample;
+      $('sample').append(el('h3','',label),el('code','',content));
       if (/^[0-9a-f]{64}$/.test(content)) {
-        const launch = el('button', 'text-button', '打开文件校验');
+        const launch=el('button','text-button','打开文件校验');
         launch.prepend(icon('file-check-2'));
-        launch.onclick = () => {
-          window.openLocalTool('hash');
-          $('hash-reference').value = content;
-        };
+        launch.onclick=()=>{window.openLocalTool('hash');$('hash-reference').value=content;};
         $('sample').append(launch);
       }
     }
     $('command').replaceChildren();
-    if (command) {
-      $('command').append(el('h3', '', '可选练习 · Python 3.9 或更高版本'), el('code', '', command));
-    }
-    $('references').replaceChildren(...refs.map(([name, url]) => anchor(name, url, 'text-button')));
+    if (command) $('command').append(el('h3','','可选练习 · Python 3.9 或更高版本'),el('code','',command));
+    $('references').replaceChildren(...refs.map(([name,url])=>{
+      const link=anchor(name,url);
+      link.append(icon(url.startsWith('https:')?'arrow-up-right':'chevron-right'));
+      return link;
+    }));
+    const seq=track.lessons;
+    $('related-lessons').replaceChildren(...[1,2].map(n=>{
+      const next=seq[(current.index+n)%seq.length];
+      const link=anchor(next.title,'#'+next.id);
+      link.append(icon('chevron-right'));
+      return link;
+    }));
+    const narrow=matchMedia('(max-width:1120px)').matches;
+    if (narrow) $('resources').after($('lesson-files'));
+    else $('reference-panel').prepend($('lesson-files'));
+    showBookmark();
   }
-
+  function showBookmark(){
+    const status=list('saved').includes('lesson-'+current.id);
+    const toggle=$('bookmark-lesson');
+    toggle.setAttribute('aria-pressed',String(status));
+    toggle.title=status?'取消收藏':'收藏本课';
+    toggle.setAttribute('aria-label',toggle.title);
+  }
+  $('bookmark-lesson').onclick=()=>{
+    const id='lesson-'+current.id;
+    const saved=new Set(list('saved'));
+    const remove=saved.delete(id);
+    if (!remove) saved.add(id);
+    if (write('saved',JSON.stringify([...saved]))) notify(remove?'已取消收藏':'已加入我的收藏');
+    showBookmark();
+  };
+  $('copy-link').onclick=async()=>{
+    try { await navigator.clipboard.writeText(location.href); notify('已复制本课链接'); }
+    catch { notify('可在地址栏复制本课链接'); }
+  };
+  $('article-menu').onclick=showNav;
+  matchMedia('(max-width:1120px)').addEventListener('change',()=>materials());
   function pageNav() {
     const index = lessons.indexOf(current);
     const prev = lessons[index-1];
@@ -211,7 +199,7 @@
     pageNav();
     if (move) {
       $('lesson-title').focus({preventScroll:true});
-      document.querySelector('.course-bar').scrollIntoView({block:'start'});
+      window.scrollTo(0,0);
     }
   }
   for (const track of tracks) {
@@ -219,10 +207,6 @@
     tab.prepend(icon(track.icon));
     $('tracks').append(tab);
   }
-  $('jump-lesson').onchange = e => { location.hash = e.target.value; };
-  document.querySelectorAll('.close').forEach(button => {
-    button.onclick = () => button.closest('dialog').close();
-  });
   $('reset').onclick = () => $('reset-dialog').showModal();
   $('confirm-reset').onclick = () => {
     done.clear();
@@ -231,6 +215,7 @@
     render(true);
   };
   window.addEventListener('storage', e => {
+    if (!e.key || e.key === 'beacon.saved') showBookmark();
     if (!e.key || e.key === KEY) {
       done = read();
       progress();
@@ -241,5 +226,6 @@
     if ($('tool-dialog').open) $('tool-dialog').close();
     render(true);
   });
+  window.addEventListener('pageshow',e=>{if(e.persisted){done=read();progress();showBookmark();}});
   render(false);
 })();

@@ -81,15 +81,15 @@ const softwareGroups = [
 window.directory = {
   software: softwareGroups.map(([id, name, icon, rows]) => ({id, name, icon, count: rows.length})),
   featured: [
-    'security-fix', 'vmware', 'wireshark', 'docker-desktop',
-    'cncert', 'secrss', 'cloudflare', 'github',
-    'mslearn', 'mdn', 'tc260', 'apple'
+    ['security-fix','security-fix'], ['vmware','VMware'], ['wireshark','Wireshark'],
+    ['docker-desktop','Docker'], ['hash','文件校验'], ['json','JSON 格式化']
   ],
   groups: [
-    ['featured', '常用推荐', 'layout-grid'],
+    ['featured', '工作台', 'panels-top-left'],
     ['downloads', '下载中心', 'download'],
     ['news', '安全资讯', 'newspaper'],
     ['learn', '学习资源', 'graduation-cap'],
+    ['samples', '练习文件', 'folder-open'],
     ['defense', '防护指南', 'shield-check'],
     ['standards', '标准规范', 'book-open'],
     ['tools', '实用工具', 'wrench'],
@@ -112,9 +112,16 @@ window.directory = {
     ['certmain', '国家互联网应急中心', '预警通报与应急服务', 'tower', 'https://www.cert.org.cn/', 'CNCERT'],
     ['dockernews', 'Docker 安全公告', '容器安全更新（英文）', 'docker', 'https://docs.docker.com/security/security-announcements/']
   ],
+  samples: [
+    ['events-data', '备份事件记录', '按时间和编号整理任务进度', 'file-spreadsheet', 'downloads/samples/events.csv', 'CSV 事件日志 时区'],
+    ['test-data', 'JUnit 测试报告', '核对 4 条用例的执行结果', 'file-code-2', 'downloads/samples/results.xml', 'XML security-fix 回归'],
+    ['log-data', '日志脱敏示例', '练习整理一条求助信息', 'file-text', 'downloads/samples/report.txt', '隐私 日志'],
+    ['note-1', '会议笔记 · 第一版', '昨天的笔记，会议室 B12', 'file-text', 'downloads/samples/notes-v1.txt', '旧版 v1 笔记 备份'],
+    ['note-2', '会议笔记 · 第二版', '今天的笔记，会议室 C08', 'file-text', 'downloads/samples/notes-v2.txt', '新版 v2 笔记 还原'],
+    ['digest-data', '笔记校验清单', '比对两份笔记的 SHA-256', 'file-check-2', 'downloads/samples/SHA256SUMS.txt', '摘要 哈希'],
+    ['zip-demo', '解压示例', '压缩包里只有第一版笔记', 'file-archive', 'downloads/samples/note-example.zip', 'ZIP 7-Zip 7zip 压缩']
+  ],
   learn: [
-    ['study-guide', '新手学堂学习手册', '24 课与自测解析 · PDF · 29 页', 'book', 'downloads/study-guide.pdf', '新手 网安 资料 离线 教材 打印 课本 下载'],
-    ['study-examples', '新手学堂练习包', '笔记、日志和测试报告 · ZIP', 'files', 'downloads/study-examples.zip', '新手 资料 素材 样本 示例文件 下载'],
     ['mslearn', 'Microsoft Learn', '网络安全基础入门课程', 'microsoft', 'https://learn.microsoft.com/zh-cn/training/paths/describe-basic-concepts-of-cybersecurity/', '微软 零基础'],
     ['cloudflare', 'Cloudflare', '网络安全与云防护学习中心', 'cloudflare', 'https://www.cloudflare.com/zh-cn/learning/security/what-is-cyber-security/', '网络基础'],
     ['mdn', 'MDN Web 安全', '浏览器与网站安全开发文档', 'mdn', 'https://developer.mozilla.org/zh-CN/docs/Web/Security', '前端 Mozilla'],

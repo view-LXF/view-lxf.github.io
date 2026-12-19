@@ -1,0 +1,2 @@
+bc66d1afdebb07bb10def492b05ed3d237fbef8a0140352b9c067468f2fdcb71  notes-v1.txt
+5fd1ae17b58a9af869d27c7168add1b0563c9dce35429ca83daca97384c78082  notes-v2.txt
