@@ -219,6 +219,7 @@ main { flex: 1 }
 .text-button, .information a { color: var(--accent); font-weight: 500 }
 .text-button:hover, .information a:hover { text-decoration: underline; text-underline-offset: 4px }
 #grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+.material-pair { display: grid; grid-column: 1 / -1; gap: inherit; grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .card {
   position: relative;
   box-shadow: var(--shadow);
@@ -617,6 +618,56 @@ p:empty { display: none }
   .library-title .text-button { font-size: 12px; gap: 3px }
   .library-title h2 { font-size: 16px }
   .card[data-vendor="vmware"] .name { font-size: 13px }
+}
+#academy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 22px;
+  margin: 0 0 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(108deg, var(--soft), var(--panel) 67%);
+  border: 1px solid color-mix(in srgb, var(--accent) 13%, var(--line));
+  box-shadow: var(--shadow);
+}
+#academy a, #course-links { display: flex; align-items: center; gap: 8px }
+#academy a { min-height: 36px }
+.academy-title { font-weight: 650; font-size: 17px }
+.academy-title .icon { font-size: 22px }
+#course-total { font-size: 13px; color: var(--tab); font-weight: 500; margin-left: 3px }
+#course-links { font-size: 14px; font-weight: 550; gap: clamp(15px, 3.6vw, 55px); color: var(--tab) }
+#academy a:hover, .academy-title .icon, #course-links .icon, .academy-start { color: var(--accent) }
+.academy-start { font-size: 14px; font-weight: 600 }
+.academy-start:hover { text-decoration: underline; text-underline-offset: 5px }
+.has-guide .destination { padding-bottom: 46px }
+.has-guide .source-kind { position: absolute; bottom: 16px; left: 77px; margin: 0 }
+.tutorial { position: absolute; right: 15px; bottom: 6px; font-size: 12px; padding: 10px 0; line-height: 1.45 }
+@media (max-width: 1220px) {
+  .has-guide .source-kind { left: 66px }
+  #academy { margin-bottom: 14px }
+}
+@media (max-width: 880px) {
+  #academy { padding: 11px 14px }
+  .has-guide .source-kind { left: 70px }
+}
+@media (max-width: 740px) {
+  #academy { flex-wrap: wrap; gap: 2px 12px; padding: 9px 15px; margin-bottom: 12px }
+  #course-links { order: 1; width: 100%; justify-content: space-between; gap: 0; font-size: 13px }
+  #academy a { gap: 5px }
+  .academy-start { font-size: 13px }
+  .academy-title { font-size: 15px }
+  .academy-title .icon { font-size: 19px }
+  #course-total { font-size: 12px }
+}
+@media (max-width: 680px) {
+  .has-guide .source-kind { left: 12px }
+  .tutorial { right: 12px }
+}
+@media (max-width: 370px) {
+  .has-guide .source-kind { left: 9px }
+  .tutorial { right: 9px }
+  #academy { padding-inline: 11px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }

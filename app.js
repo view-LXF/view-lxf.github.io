@@ -2,6 +2,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const catalog = window.directory;
+  const { tracks, lessons } = window.academy;
+  const studyFiles = ['study-guide', 'study-examples'];
+  const guides = new Map(lessons.filter(l => l.app).map(l => [l.app, l]));
   const items = new Map();
   const labels = new Map(catalog.groups.map(([id, name]) => [id, name]));
   for (const [group] of catalog.groups) {
@@ -124,7 +127,8 @@
     const path = location.hash.split('/')[1];
     return collection.has(path) ? path : '';
   };
-  let current = onLibrary() ? 'downloads' : 'featured';
+  const route = () => onLibrary() ? 'downloads' : location.hash === '#learn' ? 'learn' : 'featured';
+  let current = route();
   const searchPrompt = '搜索 ' + items.size + ' 项工具与资源';
   query.placeholder = searchPrompt;
   const archiveDigest = '6d7a990dea6a933d9695e6c802411214610244c24b65ad3ec5700f2942cd7772';
@@ -141,16 +145,16 @@
     render();
   }
   function selectCategory(id, section = '') {
-    const hash = section ? '#downloads/' + section : '#downloads';
-    if (id === 'downloads' && location.hash !== hash) {
+    const hash = id === 'learn' ? '#learn' : section ? '#downloads/' + section : '#downloads';
+    if ((id === 'learn' || id === 'downloads') && location.hash !== hash) {
       history.pushState(null, '', hash);
-    } else if (id !== 'downloads' && onLibrary()) {
+    } else if (id !== 'downloads' && id !== 'learn' && route() !== 'featured') {
       history.replaceState(null, '', location.href.split('#')[0]);
     }
     showCategory(id);
   }
   window.addEventListener('hashchange', () => {
-    showCategory(onLibrary() ? 'downloads' : 'featured');
+    showCategory(route());
   });
   function updateJump() { $('jump-up').hidden = window.scrollY < 490; }
   window.addEventListener('scroll', updateJump, {passive: true});
@@ -210,8 +214,12 @@
     const link = element(item.url ? 'a' : 'button', 'destination');
     if (item.url) {
       link.href = item.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      if (studyFiles.includes(item.id)) {
+        link.download = item.url.split('/').pop();
+      } else if (!item.url.startsWith('learn.html#')) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
     } else if (item.id === 'security-fix') {
       link.onclick = () => {
         selectCategory('downloads');
@@ -222,7 +230,7 @@
     const copy = element('span', 'copy');
     const desc = item.desc || new URL(item.url).hostname;
     const name = element('strong', 'name', item.name);
-    if (item.id === 'security-fix') name.append(icon('download'));
+    if (item.id === 'security-fix' || studyFiles.includes(item.id)) name.append(icon('download'));
     copy.append(name, element('span', 'desc', desc));
     if (showSource && item.source) {
       const source = element('span', 'source-kind', item.source);
@@ -233,6 +241,14 @@
     link.title = [item.name, desc, item.source].filter(Boolean).join(' · ');
     link.append(logo(item.mark), copy);
     wrap.append(link);
+    if (showSource && guides.has(item.id)) {
+      const guide = guides.get(item.id);
+      const tutorial = element('a', 'tutorial text-button', '安装教程');
+      tutorial.href = 'learn.html#' + guide.id;
+      tutorial.setAttribute('aria-label', item.name + '安装教程');
+      wrap.classList.add('has-guide');
+      wrap.append(tutorial);
+    }
     if (item.group === 'saved') {
       const edit = element('button', 'icon-button favorite');
       edit.title = '编辑' + item.name;
@@ -329,6 +345,39 @@
     grid.replaceChildren(fragment);
   }
   buildIndex();
+  for (const track of tracks) {
+    const entry = element('a', '', track.name);
+    entry.prepend(icon(track.icon));
+    entry.href = 'learn.html#' + track.id;
+    $('course-links').append(entry);
+  }
+  function banner() {
+    const done = new Set(read('lessons'));
+    const count = lessons.filter(l => done.has(l.id)).length;
+    $('course-total').textContent = count ? count + ' / ' + lessons.length + ' 课' : lessons.length + ' 课';
+    $('resume').textContent = !count ? '开始学习' : count === lessons.length ? '复习课程' : '继续学习';
+  }
+  banner();
+  window.addEventListener('pageshow', banner);
+  window.addEventListener('storage', banner);
+  function renderLessons() {
+    const list = document.createDocumentFragment();
+    for (const track of tracks) {
+      const heading = element('h3', 'section-heading', track.name);
+      heading.prepend(icon(track.icon));
+      list.append(heading, ...track.lessons.map(l => card(items.get('lesson-' + l.id))));
+    }
+    const offline = element('div', 'material-pair');
+    offline.append(...studyFiles.map(id => card(items.get(id))));
+    const filesTitle = element('h3', 'section-heading', '配套资料');
+    filesTitle.prepend(icon('files'));
+    list.append(filesTitle, offline);
+    const heading = element('h3', 'section-heading', '延伸阅读');
+    heading.prepend(icon('library'));
+    const links = catalog.learn.filter(row => !row[0].startsWith('lesson-') && !studyFiles.includes(row[0]));
+    list.append(heading, ...links.map(row => card(items.get(row[0]))));
+    grid.replaceChildren(list);
+  }
   function empty(isSearch) {
     const block = element('div', 'empty');
     const title = isSearch ? '没有找到相关资源' : '还没有收藏';
@@ -366,8 +415,11 @@
     $('footnote').hidden = !!words || !notes[current] || matches.length === 0;
     $('footnote').textContent = notes[current] || '';
     $('software-index').hidden = current !== 'featured' || !!words;
+    $('academy').hidden = !!words || !['featured', 'learn'].includes(current);
     if (current === 'downloads' && !words) {
       renderLibrary();
+    } else if (current === 'learn' && !words) {
+      renderLessons();
     } else {
       grid.replaceChildren(...matches.map(item => card(item, !!words || current === 'saved')));
       if (!matches.length) grid.append(empty(!!words));

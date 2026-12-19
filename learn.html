@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="网安灯塔新手学堂，提供网络基础、个人防护、软件安装、文件备份与安全开发案例，含练习素材、自测题和解析。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <title>新手学堂 · 网安灯塔</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="study.css">
+  <script src="theme.js"></script>
+  <script defer src="assets/icons.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="tools.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <a class="wordmark" href="./" aria-label="网安灯塔首页"><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg>网安灯塔</a>
+      <div class="actions">
+        <button class="icon-button" id="theme" aria-label="切换夜间模式"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <a class="add-button" href="./"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>返回导航</a>
+      </div>
+    </div>
+    <div class="centerpiece">
+      <h1>新手学堂</h1>
+      <div id="progress-line"><progress id="progress" value="0" max="24" aria-label="学习进度"></progress><span id="summary" role="status"></span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 阅读课程。也可以直接<a class="text-button" href="downloads/study-examples.zip" download>下载练习包</a>。</noscript>
+    <div class="course-bar">
+      <nav id="tracks" aria-label="课程分类"></nav>
+      <a class="text-button all-lessons" href="./#learn"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg>全部课程</a>
+    </div>
+    <div class="reader">
+      <aside>
+        <div class="panel syllabus">
+          <h2><span id="track-title"></span><span id="track-score"></span></h2>
+          <nav id="outline" aria-label="本章目录"></nav>
+          <label class="mobile-menu">
+            <svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>
+            <select aria-label="选择本节课程" id="jump-lesson"></select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </label>
+        </div>
+        <a class="panel bundle" href="downloads/study-examples.zip" download aria-label="下载练习包 ZIP">
+          <svg class="icon" aria-hidden="true"><use href="#i-hard-drive-download"/></svg>
+          <span><span class="download-prefix">下载</span>练习包<small>7 个示例文件 · ZIP</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+        <a class="panel handbook" href="downloads/study-guide.pdf" download aria-label="下载学习手册 PDF">
+          <svg class="icon" aria-hidden="true"><use href="#i-book-marked"/></svg>
+          <span><span class="download-prefix">下载学习</span>手册<small>29 页 · PDF · 2.8 MiB</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </aside>
+      <article class="panel lesson" aria-labelledby="lesson-title">
+        <div class="heading-row"><span id="position"></span><span id="passed" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>已完成</span></div>
+        <h2 id="lesson-title" tabindex="-1"></h2>
+        <p id="intro"></p>
+        <div id="resources"></div>
+        <div id="sample"></div>
+        <button id="show-answer" class="secondary" aria-expanded="false" aria-controls="answer" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span>查看思路与参考答案</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div id="answer">
+          <ol id="steps"></ol>
+          <div id="command"></div>
+          <div class="check">
+            <svg class="icon" aria-hidden="true"><use href="#i-badge-check"/></svg>
+            <div><h3 id="check-title"></h3><p id="check"></p></div>
+          </div>
+        </div>
+        <section class="quiz" aria-labelledby="quiz-title">
+          <h3 id="quiz-title">随堂自测</h3>
+          <p id="question"></p>
+          <div id="choices" role="group" aria-labelledby="question"></div>
+          <div id="feedback" role="status"></div>
+          <button id="retry" class="text-button" hidden>再答一次</button>
+        </section>
+        <section class="refs" aria-labelledby="ref-title">
+          <h3 id="ref-title">参考资料</h3>
+          <div id="references"></div>
+        </section>
+        <nav id="pager" aria-label="翻页"></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="./#learn" class="text-button">课程目录</a>
+    <span id="storage-note">答对后，进度保存在当前浏览器</span>
+    <button class="text-button" id="reset">清除进度</button>
+  </footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-head"><h2 id="reset-title">清除学习进度？</h2></div>
+    <div class="form-stack">
+      <p>这会清除当前浏览器的课程完成记录。收藏、个人网址和显示模式都会保留。</p>
+      <div class="form-actions">
+        <button type="button" class="secondary close" autofocus>取消</button>
+        <button type="button" class="primary danger" id="confirm-reset">清除进度</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="tool-dialog" aria-labelledby="tool-title">
+    <div class="dialog-head">
+      <h2 id="tool-title"></h2>
+      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="tool-body"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,167 @@
+:root {
+  --width: 1110px;
+  --good: #087965;
+  --good-bg: #eefaf6;
+  --bad: #ae4917;
+  --bad-bg: #fff5e9;
+  --link: #075fcf;
+}
+:root[data-theme="night"] {
+  --good: #6bdec8;
+  --good-bg: #153c42;
+  --bad: #ffb786;
+  --bad-bg: #3f3031;
+  --link: #86c2ff;
+}
+.hero { height: clamp(221px, 17vw, 315px); background-size: cover; background-position: 50% 53% }
+.hero .centerpiece { top: 50%; text-shadow: 0 2px 9px #073a8d5e }
+h1 { display: block; font-size: clamp(34px, 3vw, 47px); letter-spacing: .08em; padding-left: .08em }
+#progress-line { display: flex; gap: 13px; align-items: center; justify-content: center; margin-top: 8px; font-size: 14px; font-weight: 550 }
+progress { border: 0; appearance: none; background: #fff6; width: 116px; height: 6px; border-radius: 10px; overflow: hidden }
+progress::-webkit-progress-bar { background: transparent }
+progress::-webkit-progress-value { background: white; border-radius: inherit }
+progress::-moz-progress-bar { background: white }
+.course-bar, #tracks, .track, .all-lessons, .heading-row, #passed, .lesson a, #show-answer,
+#sample button, #pager, .chapter, :is(.bundle,.handbook), .syllabus h2, .choice { display: flex; align-items: center }
+.course-bar { justify-content: space-between; padding: 24px 0 20px }
+#tracks { gap: 8px; font-size: 15px; font-weight: 550; color: var(--tab) }
+.track { gap: 7px; padding: 0 20px; border-radius: 22px; min-height: 42px; justify-content: center }
+.track[aria-current] { color: white; background: #1068d8; box-shadow: 0 4px 12px #1475ed25 }
+.track:not([aria-current]):hover, .chapter:hover { background: var(--soft); color: var(--link) }
+.text-button, .heading-row { color: var(--link) }
+.all-lessons { gap: 6px; font-size: 14px; margin-right: 4px }
+.reader { display: grid; grid-template-columns: 272px minmax(0,1fr); align-items: start; gap: 22px }
+aside { display: grid; gap: 14px }
+@media (min-height: 700px) and (min-width: 841px) {
+  aside { position: sticky; top: 20px }
+}
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow) }
+.syllabus { padding: 15px 12px }
+.syllabus h2 { margin: 4px 13px 13px; justify-content: space-between; font-size: 17px }
+#track-score { font: 500 14px Outfit,sans-serif; color: var(--muted) }
+#outline { display: grid; gap: 2px }
+.chapter { font-size: 14px; color: var(--tab); gap: 11px; line-height: 1.55; min-height: 44px; padding: 8px 10px; border-radius: 10px }
+.chapter[aria-current] { background: var(--soft); color: var(--link); font-weight: 650 }
+.chapter-number { flex: none; width: 23px; display: grid; place-items: center; color: var(--muted); font: 500 13px Outfit,sans-serif }
+.chapter[aria-current] .chapter-number { color: inherit }
+.finished .chapter-number .icon { color: var(--good); width: 18px; height: 18px }
+:is(.bundle,.handbook) { font-size: 15px; font-weight: 600; padding: 16px 20px; gap: 13px }
+:is(.bundle,.handbook) small { color: var(--muted); font-size: 12px; font-weight: 400; display: block; margin-top: 2px }
+:is(.bundle,.handbook) .icon { color: var(--link) }
+:is(.bundle,.handbook) .icon:first-child { width: 26px; height: 26px }
+:is(.bundle,.handbook) .icon:last-child { margin-left: auto }
+:is(.bundle,.handbook):hover { color: var(--link); border-color: #4693f29e }
+.mobile-menu { display: none }
+.lesson { padding: clamp(24px, 2.6vw, 40px); overflow-wrap: anywhere }
+.heading-row { gap: 14px; font-size: 13px; line-height: 1.6; letter-spacing: .04em; font-weight: 600; white-space: pre }
+#passed { gap: 4px; color: var(--good) }
+.lesson h2 { font-size: clamp(24px, 2.1vw, 30px); margin: 7px 0 10px; line-height: 1.45; outline: none }
+.lesson h3 { font-size: 17px; margin: 0 0 5px; line-height: 1.65 }
+.lesson p { color: var(--tab); line-height: 1.94; font-size: 15.5px; text-wrap: pretty }
+#intro { font-size: 16px }
+.lesson a, #sample button { gap: 5px }
+#resources { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px }
+#resources a, #pager a { min-height: 42px }
+.material { background: var(--soft); font-size: 14px; color: var(--link); padding: 9px 13px; border-radius: 9px; font-weight: 600; flex-wrap: wrap }
+.material span { font-size: 13px; color: var(--tab); margin-left: 5px; font-weight: 450 }
+.material:hover { text-decoration: underline }
+#resources:empty, #command:empty, #sample:empty, #feedback:empty { display: none }
+#sample, #command { margin-top: 19px; padding: 15px 19px; border-radius: 12px; background: var(--page) }
+#sample h3, #command h3 { font-size: 13px; font-weight: 550; color: var(--tab); margin-bottom: 6px }
+.lesson code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.85 Consolas, "Microsoft YaHei", monospace }
+#sample button { font-size: 14px; margin-top: 10px }
+#show-answer { gap: 8px; min-height: 44px; padding: 11px 15px; width: 100%; background: var(--soft); color: var(--link); margin-top: 20px }
+#show-answer .icon:last-child { margin-left: auto }
+#show-answer[aria-expanded=true] .icon:last-child { transform: rotate(180deg) }
+#steps { padding: 0; margin: 26px 0; counter-reset: step; list-style: none }
+#steps li { position: relative; padding-left: 40px; counter-increment: step }
+#steps li+li { margin-top: 20px }
+#steps li::before { content: counter(step); position: absolute; top: 1px; left: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--link); font: 600 14px Outfit,sans-serif }
+.check { display: flex; align-items: flex-start; gap: 10px; border-radius: 13px; padding: 18px 20px; margin-top: 24px; color: var(--good); background: var(--good-bg) }
+.check .icon { width: 22px; height: 22px; margin-top: 2px }
+.check h3 { font-size: 16px }
+.check p { font-size: 15px }
+.quiz, .refs, #pager { margin-top: 28px; padding-top: 25px; border-top: 1px solid var(--line) }
+#question { color: var(--ink) }
+#choices { display: grid; gap: 9px; margin-top: 14px }
+.choice { border: 1px solid var(--line); border-radius: 11px; gap: 12px; padding: 12px 14px; font-size: 15px; text-align: left; color: var(--tab) }
+.choice span { display: grid; place-items: center; background: var(--page); color: var(--tab); flex: none; width: 26px; height: 26px; border-radius: 8px; font: 600 14px Outfit,sans-serif }
+.choice:not([aria-disabled]):hover { border-color: var(--accent) }
+.choice[aria-disabled] { cursor: default }
+.correct { color: var(--good); background: var(--good-bg); border-color: currentColor }
+.wrong { color: var(--bad); background: var(--bad-bg); border-color: currentColor }
+#feedback { padding: 14px 16px; border-radius: 11px; margin-top: 15px; font-size: 15px }
+#feedback p { font-size: 14px; margin-top: 4px }
+#retry { margin-top: 13px; font-size: 14px }
+#references { display: flex; flex-wrap: wrap; gap: 5px 22px; margin-top: 8px }
+#references a { font-size: 14px; min-height: 32px }
+#references .icon, #resources .icon { width: 16px; height: 16px }
+#pager { justify-content: space-between; font-size: 14px }
+#pager a { gap: 8px }
+#reset-dialog .form-actions { justify-content: end }
+footer.wrap { flex-wrap: wrap; gap: 8px 15px; text-align: center }
+footer.wrap .text-button { padding-left: 0; border: none; min-height: 32px }
+@media (max-width: 990px) {
+  .reader { grid-template-columns: 245px minmax(0,1fr); gap: 15px }
+  .chapter { gap: 7px; padding: 8px 6px }
+}
+@media (max-width: 840px) {
+  .hero { height: 209px; background-position: 70% 48% }
+  .reader { display: block }
+  aside { grid-template-columns: minmax(0, 1fr) auto auto; align-items: stretch; margin-bottom: 12px; gap: 10px }
+  .syllabus { display: flex; padding: 0; min-width: 0 }
+  .download-prefix, .syllabus h2, #outline, :is(.bundle,.handbook) .icon:first-child, :is(.bundle,.handbook) small { display: none }
+  :is(.bundle,.handbook) { padding: 0 13px; gap: 7px; font-size: 14px; color: var(--link) }
+  .course-bar { padding: 17px 0 13px }
+  .panel { border-radius: 13px }
+  .mobile-menu { display: flex; align-items: center; gap: 8px; width: 100%; color: var(--link); position: relative; padding-inline: 14px }
+  .mobile-menu .icon { pointer-events: none; position: absolute; width: 17px }
+  .mobile-menu .icon:last-of-type { right: 12px }
+  select { width: 100%; appearance: none; border: 0; padding: 0 22px 0 26px; height: 46px; color: var(--ink); font-size: 14px; font-weight: 550; background: var(--panel); text-overflow: ellipsis; cursor: pointer }
+}
+@media (max-width: 620px) {
+  .hero { height: 186px; background-position: 90% 40% }
+  .hero .centerpiece { top: 54% }
+  .hero h1 { font-size: 30px }
+  #progress-line { font-size: 13px; margin: 6px auto 0; gap: 8px; background: #07377973; width: fit-content; border-radius: 18px; padding: 4px 13px; backdrop-filter: blur(5px) }
+  progress { width: 78px }
+  #tracks { width: 100%; gap: 0; font-size: 14px }
+  .track { gap: 5px; padding: 0 2px; flex: 1; min-height: 39px; white-space: nowrap }
+  .all-lessons { display: none }
+  aside { gap: 7px }
+  select { height: 45px; padding-left: 0 }
+  .mobile-menu, :is(.bundle,.handbook) { padding: 0 10px }
+  .mobile-menu .icon:first-of-type { display: none }
+  :is(.bundle,.handbook) { font-size: 13px; gap: 4px }
+  .lesson { padding: 21px 18px }
+  .lesson h2 { font-size: 23px; margin-bottom: 8px }
+  .lesson h3 { font-size: 16px }
+  .lesson p, #intro { font-size: 15px; line-height: 1.87 }
+  #steps { margin: 21px 0 }
+  #steps li { padding-left: 0 }
+  #steps li::before { width: 23px; height: 23px; font-size: 13px }
+  #steps h3 { padding-left: 32px }
+  #sample, #command { padding: 13px 14px }
+  .lesson code { font-size: 13px }
+  .check { padding: 15px; display: block }
+  .check .icon { float: left; margin-right: 7px }
+  .quiz, .refs, #pager { margin-top: 21px; padding-top: 18px }
+  .choice { padding: 11px; gap: 10px; font-size: 14px }
+  #storage-note { width: 100%; order: -1 }
+}
+@media (max-width: 365px) {
+  .wrap { width: calc(100% - 20px) }
+  .lesson { padding: 18px 14px }
+  .track { font-size: 13px; gap: 3px }
+  :is(.bundle,.handbook) .icon:last-child { display: none }
+  select { font-size: 13px }
+}
+@media print {
+  .hero, .course-bar, aside, footer.wrap, #pager, .quiz, #show-answer, #resources, #sample button { display: none }
+  .reader { display: block }
+  .wrap { width: 100% }
+  .lesson { border: none; padding: 0 }
+  #answer[hidden] { display: block !important }
+  .lesson h2, .lesson h3 { break-after: avoid }
+  .lesson li, .check, #sample, #command { break-inside: avoid }
+}

@@ -21,7 +21,11 @@ const softwareGroups = [
     ['mrt', '微软 MSRT', 'Windows 恶意软件删除工具', 'shield-plus', 'https://www.microsoft.com/zh-cn/download/details.aspx?id=9905', 'MRT Windows 杀毒 清理 微软', '官方下载'],
     ['tpm', 'TPM 管理', '受信任的平台模块与设备保护', 'cpu', 'https://learn.microsoft.com/zh-cn/windows/security/hardware-security/tpm/trusted-platform-module-overview', 'TPM 可信平台模块 Windows', '使用文档'],
     ['filehistory', '文件历史记录', '备份和还原文件的历史版本', 'history', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/backup-and-restore-with-file-history', 'File History Windows 恢复 备份', '使用文档'],
-    ['recoverydrive', '恢复驱动器', 'Windows 系统恢复介质', 'save-drive', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/recovery-drive', 'Windows 恢复盘 U盘 备份', '使用文档']
+    ['recoverydrive', '恢复驱动器', 'Windows 系统恢复介质', 'save-drive', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/recovery-drive', 'Windows 恢复盘 U盘 备份', '使用文档'],
+    ['keepassxc', 'KeePassXC', '离线保存和管理个人密码库', 'lock', 'https://keepassxc.org/download/', '密码管理器 本地 账户', '官方下载'],
+    ['bitwarden', 'Bitwarden', '个人密码库与浏览器扩展', 'shield', 'https://bitwarden.com/download/', '密码管理器 账户 插件', '官方下载'],
+    ['authenticator', '微软身份验证器', '移动端身份验证应用', 'user', 'https://support.microsoft.com/zh-cn/authenticator/download-microsoft-authenticator', 'Microsoft Authenticator 手机 MFA 双重验证 2FA', '安装文档'],
+    ['duplicati', 'Duplicati', '文件备份与按版本恢复', 'save-drive', 'https://duplicati.com/download', '本地备份 数据还原', '官方下载']
   ]],
   ['diagnostics', '日志与诊断', 'activity', [
     ['eventviewer', '事件查看器', 'Windows 事件日志入门', 'events', 'https://learn.microsoft.com/zh-cn/shows/inside/event-viewer', '微软 Event Viewer Windows 日志', '官方视频'],
@@ -109,6 +113,8 @@ window.directory = {
     ['dockernews', 'Docker 安全公告', '容器安全更新（英文）', 'docker', 'https://docs.docker.com/security/security-announcements/']
   ],
   learn: [
+    ['study-guide', '新手学堂学习手册', '24 课与自测解析 · PDF · 29 页', 'book', 'downloads/study-guide.pdf', '新手 网安 资料 离线 教材 打印 课本 下载'],
+    ['study-examples', '新手学堂练习包', '笔记、日志和测试报告 · ZIP', 'files', 'downloads/study-examples.zip', '新手 资料 素材 样本 示例文件 下载'],
     ['mslearn', 'Microsoft Learn', '网络安全基础入门课程', 'microsoft', 'https://learn.microsoft.com/zh-cn/training/paths/describe-basic-concepts-of-cybersecurity/', '微软 零基础'],
     ['cloudflare', 'Cloudflare', '网络安全与云防护学习中心', 'cloudflare', 'https://www.cloudflare.com/zh-cn/learning/security/what-is-cyber-security/', '网络基础'],
     ['mdn', 'MDN Web 安全', '浏览器与网站安全开发文档', 'mdn', 'https://developer.mozilla.org/zh-CN/docs/Web/Security', '前端 Mozilla'],

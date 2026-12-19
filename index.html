@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="网安灯塔，提供 VMware Workstation、Wireshark、Docker 等工具的官网与使用文档，汇集网络安全资讯、学习资源、防护指南、实用工具和 security-fix 下载。">
+  <meta name="description" content="网安灯塔，提供网络基础入门课、软件安装教程、个人防护案例与自测练习。收录 VMware Workstation、Wireshark、Docker 等软件官网和 security-fix 下载。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>网安灯塔 · 网络安全导航</title>
@@ -13,6 +13,7 @@
   <script src="theme.js"></script>
   <script defer src="assets/icons.js"></script>
   <script defer src="catalog.js"></script>
+  <script defer src="lessons.js"></script>
   <script defer src="tools.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -48,6 +49,11 @@
 
   <main class="wrap">
     <nav aria-label="资源分类" id="categories"></nav>
+    <nav id="academy" aria-label="新手学堂" hidden>
+      <a class="academy-title" href="learn.html"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>新手学堂<span id="course-total"></span></a>
+      <div id="course-links"></div>
+      <a class="academy-start" href="learn.html"><span id="resume">开始学习</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </nav>
     <div id="results" hidden>
       <span id="result-count" role="status"></span>
       <button class="text-button" id="back">退出搜索</button>
@@ -166,7 +172,7 @@
     <div class="form-stack information">
       <p>这里收集网络安全学习和日常防护资源。点卡片上的星星即可收藏，点「添加网址」可保存自己的链接。</p>
       <p>按 / 聚焦搜索框，按 Esc 退出搜索。站内搜索会查找所有分类和个人网址。选择其他搜索引擎后，提交的关键词会发给所选服务。</p>
-      <p>收藏、个人网址和显示模式只保存在当前浏览器，不跨设备同步。清除本站数据后会丢失。四个小工具都在本地运行。</p>
+      <p>收藏、个人网址、学习进度和显示模式只保存在当前浏览器，不跨设备同步。清除本站数据后会丢失。四个小工具都在本地运行。</p>
       <a href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
     </div>
   </dialog>
