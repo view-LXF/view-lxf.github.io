@@ -3,35 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="SECURITY，在线阅读网络基础、安装教程和个人防护案例。直接查看 PDF、练习文件和 security-fix 项目文档。">
+  <meta name="description" content="SECURITY 网络安全学习文库。按路线学习网络基础、工具安装和日常防护，在线完成案例练习，分篇阅读 PDF 与 security-fix 文档。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; worker-src 'self'; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>学习文库 · SECURITY</title>
-  <link rel="icon" href="assets/mark.svg?v=5" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg?v=6" type="image/svg+xml">
   <link rel="preload" href="assets/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/beacon-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/beacon-serif.woff2?v=6" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js?v=5"></script>
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="study.css?v=5">
-  <script defer src="assets/icons.js?v=5"></script>
-  <script defer src="catalog.js?v=5"></script>
-  <script defer src="samples.js?v=5"></script>
-  <script defer src="lessons.js?v=5"></script>
-  <script defer src="guide.js?v=5"></script>
-  <script defer src="tools.js?v=5"></script>
-  <script defer src="shell.js?v=5"></script>
-  <script defer src="viewer.js?v=5"></script>
-  <script defer src="study.js?v=5"></script>
-  <script defer src="app.js?v=5"></script>
+  <script src="theme.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="study.css?v=6">
+  <script defer src="assets/icons.js?v=6"></script>
+  <script defer src="catalog.js?v=6"></script>
+  <script defer src="samples.js?v=6"></script>
+  <script defer src="lessons.js?v=6"></script>
+  <script defer src="guide.js?v=6"></script>
+  <script defer src="tools.js?v=6"></script>
+  <script defer src="shell.js?v=6"></script>
+  <script defer src="viewer.js?v=6"></script>
+  <script defer src="exercises.js?v=6"></script>
+  <script defer src="study.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
-  <script src="intro.js?v=5"></script>
+  <script src="intro.js?v=6"></script>
   <a href="#main" class="skip-main">跳到正文</a>
   <header class="masthead">
     <div class="mast-content">
       <a class="brand" href="#learn" aria-label="SECURITY 首页">
-        <img src="assets/mark.svg?v=5" width="34" height="39" alt="">SECURITY
+        <img src="assets/mark.svg?v=6" width="34" height="39" alt="">SECURITY
       </a>
       <nav id="nav" aria-label="网站导航">
         <a href="#learn">文库</a>
@@ -95,6 +96,7 @@
           <div id="resources"></div>
           <section id="lesson-files" hidden><h2>本课文件</h2><div id="files"></div></section>
           <div id="sample"></div>
+          <section id="exercise" aria-labelledby="exercise-title" hidden></section>
           <button id="show-answer" class="secondary" aria-expanded="false" aria-controls="answer" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span>查看思路与参考答案</span>
           <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -107,6 +109,10 @@
             <div><h2 id="check-title"></h2><p id="check"></p></div>
           </div>
         </div>
+        <section id="setup-help" aria-labelledby="help-title" hidden>
+          <h2 id="help-title">安装答疑</h2>
+          <div id="help-topics"></div>
+        </section>
         <section class="quiz" aria-labelledby="quiz-title">
           <h2 id="quiz-title">随堂自测</h2>
           <p id="question"></p>
@@ -226,7 +232,8 @@
   <dialog id="about-dialog" aria-labelledby="about-title">
     <div class="dialog-head"><h2 id="about-title">关于 SECURITY</h2><button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="form-stack information">
-      <p>点击篇名可直接阅读。点 PDF 查看原版讲义，点练习文件名预览内容。在预览窗口右上角可下载原文件。</p>
+      <p>在「学习路线」按目标选课，也可以直接打开任意一篇。点 PDF 或练习文件名即可预览，右上角可下载原文件。</p>
+      <p>动手练习可以反复尝试，离开本课后会重置。答对随堂自测后，本课记为已完成，各条路线共用这份进度。</p>
       <p>按 / 搜索，按 Esc 返回。外部资源通过标有斜箭头的链接打开，使用外部搜索时关键词会发给所选服务。</p>
       <p>收藏、个人网址、学习进度和显示偏好保存在当前浏览器。清除站点数据会删除这些记录。本地工具在浏览器内运行。</p>
       <a href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer">项目与开源许可</a>

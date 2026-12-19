@@ -1,0 +1,5 @@
+path,kind,status
+/guide/,html,200
+/assets/site.css,stylesheet,404
+/assets/mark.svg,image,304
+/assets/cover.webp,image,200

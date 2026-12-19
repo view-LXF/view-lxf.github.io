@@ -23,11 +23,11 @@
     $('view-text').hidden=!link;
     if(link)$('view-text').href=link;
   }
-  function tableCSV(data){
+  function tableCSV(data,title){
     const scroll=el('div','table-scroll');
     const table=el('table');
-    table.setAttribute('aria-label','备份事件记录');
-    // This bundled example has no quoted fields or embedded newlines.
+    table.setAttribute('aria-label',title);
+    // These bundled examples have no quoted fields or embedded newlines.
     for(const [i,line] of data.trim().split(/\r?\n/).entries()){
       const row=(i===0?table.createTHead():table.tBodies[0]||table.createTBody()).insertRow();
       for(const [j,value] of line.split(',').entries()){
@@ -67,26 +67,36 @@
     content.replaceChildren(article);
     status('');
   }
-  function file(key){
+  function file(key,path){
     if(Object.hasOwn(window.legacyText,key)){archive(key);return;}
     const sample=window.samples[key];
     const article=el('article','sample-sheet');
     const heading=el('div','sample-heading');
     heading.append(el('strong','',key),el('small','',sample.size+' 字节'));
     article.append(heading,el('p','',sample.desc));
-    if(key==='events.csv'){
+    if(key.endsWith('.csv')){
       const raw=el('details','raw');
       raw.append(el('summary','','原始 CSV'),el('pre','',sample.text));
-      article.append(tableCSV(sample.text),raw);
+      article.append(tableCSV(sample.text,sample.title),raw);
     }else if(key==='note-example.zip'){
       article.append(el('h3','','包内文件 · notes-v1.txt'),el('pre','',window.samples['notes-v1.txt'].text));
     }else article.append(el('pre','',sample.text));
+    if(key.endsWith('.json')){
+      const format=el('button','text-button json-open','用 JSON 工具打开');
+      format.prepend(icon('braces'));
+      format.onclick=()=>{
+        window.openLocalTool('json');
+        $('json-text').value=sample.text;
+        $('json-pretty').click();
+      };
+      article.append(format);
+    }
     const linked=lessons.filter(l=>l.files?.includes(key));
     if(linked.length){
       const related=el('div','sample-lessons');
       related.append(el('h3','','相关课程'));
       for(const l of linked){
-        const a=anchor(l.title,'#lesson/'+l.id);
+        const a=anchor(l.title,'#lesson/'+l.id+(path?.ids.includes(l.id)?'/'+path.id:''));
         a.append(icon('arrow-right'));
         related.append(a);
       }
@@ -136,7 +146,10 @@
     const list=await sheet.getAnnotations({intent:'display'});
     if(job!==drawing)return;
     for(const annotation of list){
-      const url=annotation.url&&sourceLink(annotation.url);
+      let url=annotation.url&&sourceLink(annotation.url);
+      // Preserve the reading route when following the PDF's own article links.
+      const [,lessonId,route]=retrySource;
+      if(route&&url==='#lesson/'+lessonId)url+='/'+route.id;
       const number=url?0:await targetPage(pdfDoc,annotation.dest);
       if(job!==drawing)return;
       if((!url&&!number)||!annotation.rect)continue;
@@ -163,12 +176,13 @@
     textTask?.cancel();
     textTask=renderTask=null;
   }
+  let retrySource;
   function error(){
     $('view-controls').hidden=true;
     const empty=el('div','empty');
     empty.append(el('h2','','暂时无法显示 PDF'),el('p','','可切换到网页阅读，或重新加载原版。'));
     const retry=el('button','secondary','重新加载');
-    retry.onclick=()=>open('pdf',location.hash.slice(5));
+    retry.onclick=()=>open(...retrySource);
     empty.append(retry);
     content.replaceChildren(empty);
     status('');
@@ -236,7 +250,7 @@
     dispose();
     modal.close();
   }
-  async function open(kind,key){
+  async function open(kind,key,path){
     if(!valid(kind,key))return;
     dispose();
     const instance=generation;
@@ -245,10 +259,11 @@
     $('view-controls').hidden=true;
     if(!modal.open)modal.showModal();
     viewport.focus({preventScroll:true});
-    if(!isPDF){file(key);return;}
+    if(!isPDF){file(key,path);return;}
+    retrySource=[kind,key,path];
     const book=key==='handbook';
-    const url=(book?'downloads/study-guide.pdf':pdf(key))+'?v=5';
-    setTitle(book?'新手学堂学习手册':byId.get(key).title+' · PDF',url,book?'#learn':'#lesson/'+key);
+    const url=(book?'downloads/study-guide.pdf':pdf(key))+'?v=6';
+    setTitle(book?'新手学堂学习手册':byId.get(key).title+' · PDF',url,book?'#learn':'#lesson/'+key+(path?'/'+path.id:''));
     status('正在打开 PDF…');
     page=1;
     scale=100;

@@ -1,5 +1,41 @@
 // Standalone previews of the fictional exercise files.
 window.samples = {
+  "web-load.csv": {
+    "id": "web-data",
+    "title": "网页加载记录",
+    "desc": "逐行核对网页、样式和图片的响应",
+    "icon": "file-spreadsheet",
+    "url": "downloads/samples/web-load.csv",
+    "size": 122,
+    "text": "path,kind,status\n/guide/,html,200\n/assets/site.css,stylesheet,404\n/assets/mark.svg,image,304\n/assets/cover.webp,image,200\n"
+  },
+  "rollout.json": {
+    "id": "rollout-data",
+    "title": "发布事件时间线",
+    "desc": "把四条跨时区记录排成同一条时间线",
+    "icon": "file-code-2",
+    "url": "downloads/samples/rollout.json",
+    "size": 354,
+    "text": "{\n  \"release\": \"R17\",\n  \"events\": [\n    {\n      \"event\": \"notice\",\n      \"time\": \"2026-05-15T16:04:00Z\"\n    },\n    {\n      \"event\": \"restored\",\n      \"time\": \"2026-05-16T00:12:00+08:00\"\n    },\n    {\n      \"event\": \"start\",\n      \"time\": \"2026-05-15T15:58:00Z\"\n    },\n    {\n      \"event\": \"deployed\",\n      \"time\": \"2026-05-16T00:01:00+08:00\"\n    }\n  ]\n}\n"
+  },
+  "roles.csv": {
+    "id": "role-data",
+    "title": "编辑部权限表",
+    "desc": "对照岗位分工，调整多给和少给的权限",
+    "icon": "file-spreadsheet",
+    "url": "downloads/samples/roles.csv",
+    "size": 85,
+    "text": "role,read,edit,publish\nauthor,yes,yes,yes\nproofreader,yes,no,no\npublisher,no,yes,yes\n"
+  },
+  "inventory.json": {
+    "id": "inventory-data",
+    "title": "项目依赖清单",
+    "desc": "比较申请版本和实际采用的版本",
+    "icon": "file-code-2",
+    "url": "downloads/samples/inventory.json",
+    "size": 434,
+    "text": "{\n  \"project\": \"Reading Room\",\n  \"direct\": {\n    \"demo-layout\": \"2.4.0\",\n    \"demo-notes\": \"1.8.0\"\n  },\n  \"resolved\": [\n    {\n      \"name\": \"demo-layout\",\n      \"version\": \"2.4.0\",\n      \"dependencies\": [\n        \"demo-palette\"\n      ]\n    },\n    {\n      \"name\": \"demo-notes\",\n      \"version\": \"1.7.0\",\n      \"dependencies\": []\n    },\n    {\n      \"name\": \"demo-palette\",\n      \"version\": \"3.1.2\",\n      \"dependencies\": []\n    }\n  ]\n}\n"
+  },
   "events.csv": {
     "id": "events-data",
     "title": "备份事件记录",

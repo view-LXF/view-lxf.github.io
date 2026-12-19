@@ -1,26 +1,44 @@
 # SECURITY
 
-[学习文库](https://view-lxf.github.io/) · [工具导航](https://view-lxf.github.io/#downloads) · [练习文件](https://view-lxf.github.io/#samples) · [参考资料](https://view-lxf.github.io/#reading) · [收藏](https://view-lxf.github.io/#saved)
+[学习文库](https://view-lxf.github.io/) · [学习路线](https://view-lxf.github.io/#learn/paths) · [工具导航](https://view-lxf.github.io/#downloads) · [练习文件](https://view-lxf.github.io/#samples) · [参考资料](https://view-lxf.github.io/#reading) · [收藏](https://view-lxf.github.io/#saved)
 
 SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅读。选「PDF」查看单篇讲义，可放大、选择文字和下载原件。练习文件和项目说明也能单独阅读。
+
+## 学习路线
+
+文库有 36 课和 4 篇项目文档。可以从任意一篇开始，也可以按目标选择路线。每条路线的「继续学习」会打开该路线中第一篇未通过自测的课。
+
+| 路线 | 学完可以做什么 |
+| --- | --- |
+| [看懂一次网页加载](https://view-lxf.github.io/#learn/path-web) | 区分 IP、DNS、HTTP 和同源判断，读加载记录，找回样式 |
+| [搭好 Windows 开发环境](https://view-lxf.github.io/#learn/path-dev) | 检查已有环境，安装终端、VS Code、Git、Python，核对依赖清单 |
+| [管理浏览器与隐私](https://view-lxf.github.io/#learn/path-browser) | 比较浏览器的安装与更新方式，管理权限，整理可分享的报错信息 |
+| [保护账号与登录](https://view-lxf.github.io/#learn/path-account) | 规划账号恢复方式，了解密码管理和双重验证，独立核实消息 |
+| [备份并还原一份文件](https://view-lxf.github.io/#learn/path-backup) | 解压文件，核对版本和校验值，从副本取回旧笔记 |
+| [为应用分配权限](https://view-lxf.github.io/#learn/path-access) | 比较附件的可见范围，按编辑部分工调整权限表 |
+| [读日志，写交接记录](https://view-lxf.github.io/#learn/path-logs) | 按任务筛选记录，合并时区，整理日志并核对测试报告 |
 
 ## 文库
 
 | 分类 | 内容 |
 | --- | --- |
-| [基础入门](https://view-lxf.github.io/#learn/basics) | 网页与 HTTPS、账号保护、应用权限、文件校验、备份与日志 |
-| [安装教程](https://view-lxf.github.io/#learn/install) | 7-Zip、Firefox、Chrome、Edge、KeePassXC、Bitwarden、微软身份验证器和 Duplicati |
-| [案例练习](https://view-lxf.github.io/#learn/practice) | 消息核实、图片隐私、文件还原、头像上传规则、附件授权、日志脱敏和回归验收 |
-| [练习文件](https://view-lxf.github.io/#samples) | 两版示例笔记、校验清单、事件记录、日志、JUnit 报告和单文件解压示例 |
+| [基础入门](https://view-lxf.github.io/#learn/basics) | IP 与网关、DNS、HTTP、HTTPS、同源判断、账号保护、应用权限、文件校验、备份与日志 |
+| [安装教程](https://view-lxf.github.io/#learn/install) | Windows 终端、VS Code、Git、Python、7-Zip、Firefox、Chrome、Edge、KeePassXC、Bitwarden、微软身份验证器和 Duplicati |
+| [案例练习](https://view-lxf.github.io/#learn/practice) | 加载记录、跨时区事件、角色权限、依赖版本、消息核实、图片隐私、文件还原、头像上传规则、附件授权、日志脱敏和回归验收 |
+| [练习文件](https://view-lxf.github.io/#samples) | 网页记录、发布时间线、权限表、依赖清单、两版示例笔记、校验清单、事件记录、日志、JUnit 报告和单文件解压示例 |
 | [项目文档](https://view-lxf.github.io/#learn/project) | security-fix 的使用说明、修复与验收、测试报告和项目台账 |
 
-以[读懂一条事件记录](https://view-lxf.github.io/#lesson/event-time)为例，先打开[事件表格](https://view-lxf.github.io/#file/events.csv)找到同一任务的几条记录，关掉预览后回到课程继续答题。也可以只看[这篇的原版讲义](https://view-lxf.github.io/#pdf/event-time)。练习数据均为虚构内容。
+基础入门、安装教程、案例练习各有 12 课。基础和案例共 24 道动手练习，均在浏览器内完成。12 篇安装教程提供 24 条可展开的「安装答疑」，每条都附有相关官方资料。点「检查结果」可核对作答，点某条提示能回到对应位置。练习可重置，离开课程后不保留作答。答对随堂自测才会标记本课完成。
 
-基础、安装和案例各有 8 课。答对自测后会标记完成。[继续学习](https://view-lxf.github.io/#lesson/resume)打开第一节未完成的课。右上角「更多选项」中保留了[旧版手册](https://view-lxf.github.io/#pdf/handbook)，也可查看[旧版练习说明](https://view-lxf.github.io/#file/old-notes)。
+- [网页有文字，样式去哪了](https://view-lxf.github.io/#lesson/missing-style)可以对照[加载记录](https://view-lxf.github.io/#file/web-load.csv)与发布清单，区分 200、304 和 404。另有[单篇 PDF](https://view-lxf.github.io/#pdf/missing-style)。
+- [给编辑部重排权限](https://view-lxf.github.io/#lesson/role-map)可以直接调整[权限表](https://view-lxf.github.io/#file/roles.csv)，逐项核对分工。
+- [写一份可分享的日志](https://view-lxf.github.io/#lesson/redact-report)可勾选要移除的字段，实时预览求助信息。练习文件全部使用虚构数据。
+
+[继续学习](https://view-lxf.github.io/#lesson/resume)打开第一节未完成的课。右上角「更多选项」中保留了[旧版手册](https://view-lxf.github.io/#pdf/handbook)，也可查看[旧版练习说明](https://view-lxf.github.io/#file/old-notes)。
 
 ## 阅读与显示
 
-- 在阅读页点「目录」可在 24 课和 4 篇项目文档间跳转。点链接图标复制当前篇的地址。预览文件时，点右上角的下载图标可另存一份。
+- 在阅读页点「目录」可在 36 课和 4 篇项目文档间跳转。沿路线阅读时，目录和翻页跟随这条路线。点链接图标复制当前篇的地址。预览文件时，点右上角的下载图标可另存一份。
 - 顶栏的太阳和月亮可随时切换明暗。首次打开默认使用浅色，以后沿用上次选择。网页正文和练习文件跟随主题，PDF 保留原始纸面。
 - 打开网站或刷新时会播放约 3 秒的无声开场动画。点击画面或按 Esc 可以跳过。在「更多选项 → 显示设置」中可以关闭动画、重播或清除学习进度。系统选择减少动态效果时会跳过自动播放。
 
@@ -37,7 +55,7 @@ SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅�
 | [系统防护](https://view-lxf.github.io/#downloads/protection) | Defender、防火墙、BitLocker、KeePassXC、Bitwarden、Duplicati |
 | [日志与诊断](https://view-lxf.github.io/#downloads/diagnostics) | 事件查看器、Process Explorer、WinDbg |
 | [文件与磁盘](https://view-lxf.github.io/#downloads/files) | 7-Zip、DiskGenius、Rufus、Ventoy |
-| [开发环境](https://view-lxf.github.io/#downloads/development) | Python、Java JDK、Git、PowerShell |
+| [开发环境](https://view-lxf.github.io/#downloads/development) | Visual Studio Code、Python、Java JDK、Git、Windows 终端、PowerShell |
 | [部署与维护](https://view-lxf.github.io/#downloads/maintenance) | phpStudy、Navicat Premium、MySQL、NGINX |
 
 ## 安全修复与回归验证
@@ -71,7 +89,7 @@ SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅�
 
 软件条目在 `softwareGroups` 中维护，在搜索词后加上“产品官网”“官方下载”或“使用文档”等入口类型。目录和搜索列表会自动更新。
 
-[lessons.js](lessons.js) 提供课程正文、题目、解析和资料链接。每课使用唯一的 `id` 生成可分享地址与收藏记录。安装教程的 `app` 对应软件条目 ID。单页讲义路径为 `downloads/lessons/<id>.pdf`。`files` 数组列出本课用到的样本文件名，文件位于 `downloads/samples/`，预览内容来自 [samples.js](samples.js)。更新课程时请同步更新对应讲义。
+[lessons.js](lessons.js) 提供课程正文、题目、解析和资料链接。每课使用唯一的 `id` 生成可分享地址与收藏记录。安装教程的 `app` 对应软件条目 ID。单页讲义路径为 `downloads/lessons/<id>.pdf`。`files` 数组列出本课用到的样本文件名，文件位于 `downloads/samples/`，预览内容来自 [samples.js](samples.js)。安装答疑的 `faq` 依次保存问题、答复和对应的 `refs` 引用下标。更新课程时请同步更新对应讲义。路线使用 `paths` 中有序的课程 ID，动手练习在 [exercises.js](exercises.js) 中按相同 ID 关联。
 
 [guide.js](guide.js) 收录与发布包一致的项目说明。更新时请仅使用已审核的本地文档，保持站内章节链接有效。旧版的 `learn.html#课程ID` 链接会跳转到对应正文。
 

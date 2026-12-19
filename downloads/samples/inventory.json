@@ -1,0 +1,26 @@
+{
+  "project": "Reading Room",
+  "direct": {
+    "demo-layout": "2.4.0",
+    "demo-notes": "1.8.0"
+  },
+  "resolved": [
+    {
+      "name": "demo-layout",
+      "version": "2.4.0",
+      "dependencies": [
+        "demo-palette"
+      ]
+    },
+    {
+      "name": "demo-notes",
+      "version": "1.7.0",
+      "dependencies": []
+    },
+    {
+      "name": "demo-palette",
+      "version": "3.1.2",
+      "dependencies": []
+    }
+  ]
+}

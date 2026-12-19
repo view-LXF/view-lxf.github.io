@@ -1,0 +1,4 @@
+role,read,edit,publish
+author,yes,yes,yes
+proofreader,yes,no,no
+publisher,no,yes,yes

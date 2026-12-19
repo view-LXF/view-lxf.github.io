@@ -1,0 +1,21 @@
+{
+  "release": "R17",
+  "events": [
+    {
+      "event": "notice",
+      "time": "2026-05-15T16:04:00Z"
+    },
+    {
+      "event": "restored",
+      "time": "2026-05-16T00:12:00+08:00"
+    },
+    {
+      "event": "start",
+      "time": "2026-05-15T15:58:00Z"
+    },
+    {
+      "event": "deployed",
+      "time": "2026-05-16T00:01:00+08:00"
+    }
+  ]
+}

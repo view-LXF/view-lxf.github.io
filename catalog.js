@@ -52,6 +52,7 @@ const softwareGroups = [
     ['crystaldiskmark', 'CrystalDiskMark', '硬盘与移动存储读写测速', 'chart-column', 'https://crystalmark.info/en/software/crystaldiskmark/', 'SSD 磁盘基准测试', '产品官网']
   ]],
   ['development', '开发环境', 'terminal', [
+    ['vscode', 'Visual Studio Code', '编辑代码与阅读本地项目文档', 'file-code-2', 'https://code.visualstudio.com/download', 'VS Code 编辑器 微软 工作区信任', '官方下载'],
     ['python', 'Python', 'Windows 解释器与脚本环境', 'python', 'https://www.python.org/downloads/windows/', 'Python3 运行时 日志处理', '官方下载'],
     ['jdk', 'Java JDK', 'Java 应用开发与运行环境', 'coffee', 'https://www.oracle.com/cn/java/technologies/downloads/', 'Oracle Java开发工具包 JVM', '官方下载'],
     ['nodejs', 'Node.js', 'JavaScript 运行时与 npm', 'nodedotjs', 'https://nodejs.org/zh-cn/download', 'nodejs JS', '官方下载'],
@@ -113,6 +114,10 @@ window.directory = {
     ['dockernews', 'Docker 安全公告', '容器安全更新（英文）', 'docker', 'https://docs.docker.com/security/security-announcements/']
   ],
   samples: [
+    ['web-data', '网页加载记录', '逐行核对网页、样式和图片的响应', 'file-spreadsheet', 'downloads/samples/web-load.csv', 'CSV HTTP status CSS 样式 请求 路径'],
+    ['rollout-data', '发布事件时间线', '把四条跨时区记录排成同一条时间线', 'file-code-2', 'downloads/samples/rollout.json', 'JSON UTC 发布 时区 事件 时间线'],
+    ['role-data', '编辑部权限表', '对照岗位分工，调整多给和少给的权限', 'file-spreadsheet', 'downloads/samples/roles.csv', 'CSV 访问控制 角色 授权 审核 发布'],
+    ['inventory-data', '项目依赖清单', '比较申请版本和实际采用的版本', 'file-code-2', 'downloads/samples/inventory.json', 'JSON 依赖 核对 软件包 版本记录 直接 间接'],
     ['events-data', '备份事件记录', '按时间和编号整理任务进度', 'file-spreadsheet', 'downloads/samples/events.csv', 'CSV 事件日志 时区'],
     ['test-data', 'JUnit 测试报告', '核对 4 条用例的执行结果', 'file-code-2', 'downloads/samples/results.xml', 'XML security-fix 回归'],
     ['log-data', '日志脱敏示例', '练习整理一条求助信息', 'file-text', 'downloads/samples/report.txt', '隐私 日志'],

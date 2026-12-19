@@ -1,5 +1,5 @@
 @font-face{font-family:Outfit;src:url(assets/outfit.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:Beacon;src:url(assets/beacon-serif.woff2) format("woff2");font-weight:690;font-display:swap}
+@font-face{font-family:Beacon;src:url(assets/beacon-serif.woff2?v=6) format("woff2");font-weight:690;font-display:swap}
 @font-face{font-family:Cinzel;src:url(assets/cinzel.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
   color-scheme:light;
@@ -283,6 +283,57 @@ input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:var(--ac
   .primary,.secondary{padding:9px 12px}
 }
 
+
+
+/* Ordered learning routes use the same lesson IDs and progress as the library. */
+.short-tab{display:none}
+.path-row{padding:19px 0;min-height:94px;gap:24px}
+.path-row .ordinal{min-width:40px}
+.path-copy{flex:1;display:grid;gap:4px}
+.path-row>.icon{color:var(--muted);width:17px;height:17px}
+.path-row:hover .entry-title,.path-row:hover>.icon{color:var(--accent)}
+.path-progress{display:grid;gap:6px;min-width:94px;text-align:right;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.path-meter{display:flex;gap:3px}
+.path-meter i{flex:1;height:4px;background:var(--edge);border-radius:1px}
+.path-meter .filled{background:var(--green)}
+.path-header{padding:18px 0 25px;border-bottom:1px solid var(--rule)}
+.path-top{display:flex;align-items:center;gap:25px}
+.path-top .path-progress{margin-left:auto}
+.path-start{font-weight:600}
+.path-header h2{font-size:25px;font-family:var(--serif);font-weight:690;margin:16px 0 4px}
+.path-header p{font-size:15px;color:var(--soft)}
+@media(max-width:860px){
+  .learn-tabs{gap:clamp(16px,2.6vw,24px)}
+  .path-row{gap:16px}
+  .path-row .ordinal{min-width:24px}
+}
+@media(max-width:720px){
+  .tabs.learn-tabs,.tabs.samples-tabs{width:100%;gap:0;justify-content:space-between}
+  .bar:has(.learn-tabs) .resume{display:none}
+  .path-row{gap:10px;padding:16px 0}
+  .path-row>.icon{display:none}
+  .path-progress{min-width:66px;font-size:12px}
+  .path-row .ordinal{min-width:17px}
+  .path-copy .entry-desc{grid-column:auto}
+  .path-top{gap:15px}
+  .path-header h2{font-size:21px;margin-top:12px}
+  .path-header p{font-size:14px}
+  .path-top .text-button{font-size:13px;gap:5px}
+  #continue-mobile{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;min-height:30px}
+  #continue-mobile .icon{width:14px;height:14px}
+}
+@media(max-width:540px){
+  .tabs .full-tab{display:none}
+  .tabs .short-tab{display:inline}
+  .learn-tabs .tab,.samples-tabs .tab{min-width:33px;justify-content:center}
+}
+@media(max-width:375px){
+  .path-top{gap:10px}
+  .path-row{gap:14px}
+  .path-meter{gap:2px}
+  .path-header .path-progress{min-width:50px}
+  .path-header .text-button{font-size:12px}
+}
 
 /* The short, silent opening shares the globe and emblem with the library. */
 .opening{background:#030c18}

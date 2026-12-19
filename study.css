@@ -193,3 +193,78 @@ code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;fon
   #view-controls{gap:3px;font-size:13px}
   #view-controls .icon-button{width:30px}
 }
+
+/* Local, repeatable tasks. Keep feedback attached to the relevant control. */
+#exercise{margin-top:36px;line-height:1.75;font-size:16px}
+#exercise h2{margin-bottom:7px}
+.exercise-prompt{color:var(--soft);margin-bottom:18px}
+.exercise-items,.exercise-grid{border-top:1px solid var(--rule)}
+.exercise-line{display:flex;align-items:center;gap:22px;min-height:55px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.55}
+.exercise-line>span{flex:1;min-width:0}
+.exercise-input:not([type=checkbox]){padding:7px 10px;border:1px solid var(--edge);border-radius:5px;min-height:40px;font-size:15px;background:var(--paper);line-height:1.6}
+select.exercise-input{flex:0 0 42%;width:42%;text-overflow:ellipsis;max-width:275px}
+.exercise-input[type=number]{width:138px;font-variant-numeric:tabular-nums}
+.exercise-check{cursor:pointer;gap:12px;min-height:48px}
+.exercise-input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+.field-digest{font-variant-numeric:tabular-nums;font:14px/1.6 var(--mono);word-break:break-all}
+.exercise-grid{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}
+.exercise-grid tr{border-bottom:1px solid var(--rule)}
+.exercise-grid th{font-weight:500;line-height:1.6;padding:12px 0}
+.exercise-grid thead th{font-size:14px;color:var(--soft)}
+.exercise-grid th:first-child{text-align:left;padding-left:8px}
+.exercise-grid td{padding:0}
+.exercise-grid label{display:grid;place-items:center;min-height:50px;cursor:pointer}
+.exercise-grid td:has(input:focus-visible),.exercise-grid td:hover,.exercise-check:hover{background:var(--hover)}
+.exercise-input[aria-invalid=true]{outline:2px solid var(--hot);outline-offset:2px}
+.exercise-input[aria-invalid=true]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.exercise-actions{display:flex;gap:22px;margin-top:20px}
+.exercise-actions .text-button{min-width:46px}
+.preview-copy{margin-top:17px;background:var(--tint);padding:14px 18px;border-radius:5px}
+.preview-copy strong{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:5px}
+.exercise-status:not(:empty){margin-top:18px;font-size:15px;scroll-margin-bottom:30px}
+.exercise-status strong{display:inline-flex;align-items:center;gap:6px;color:var(--hot);margin-bottom:3px}
+:root:not([data-theme=night]) .exercise-status:not(.passed) strong{color:#87591a}
+.exercise-status.passed strong{color:var(--green)}
+.exercise-status ul{padding-left:21px}
+.hint-jump{display:block;line-height:1.65;text-align:left;min-height:34px;color:var(--soft)}
+.hint-jump:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.json-open{margin-top:16px}
+@media(max-width:630px){
+  .byline{flex-wrap:wrap;gap:6px 15px}
+  #passed{white-space:nowrap}
+  #exercise{font-size:15px}
+  .exercise-line{gap:10px}
+  .exercise-line:has(select){flex-direction:column;align-items:stretch;gap:7px;padding:14px 0}
+  select.exercise-input{width:100%;max-width:none;flex:auto}
+  .exercise-input:not([type=checkbox]){font-size:16px;min-height:44px}
+  .exercise-input[type=number]{width:111px}
+  .exercise-check{min-height:50px}
+  .exercise-grid{font-size:14px}
+  .exercise-grid input[type=checkbox]{width:20px;height:20px}
+  .exercise-grid th:first-child{padding-left:3px}
+  .preview-copy{padding:12px 15px}
+  .hint-jump{padding:4px 0}
+}
+
+.sample-pairs{display:grid;grid-template-columns:max-content 1fr;gap:9px 20px;margin:0;font-size:15px;line-height:1.65}
+.sample-pairs dt{font-family:var(--mono);font-size:.94em}
+.sample-pairs dd{margin:0;color:var(--soft)}
+@media(max-width:510px){
+  .sample-pairs{grid-template-columns:1fr;gap:1px;font-size:14px}
+  .sample-pairs dt:not(:first-child){margin-top:9px}
+}
+
+#setup-help{margin-top:36px}
+#help-topics{border-top:1px solid var(--rule)}
+.help-topic{border-bottom:1px solid var(--rule);font-size:16px}
+.help-topic summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:500;padding:15px 0;line-height:1.7;list-style:none}
+.help-topic summary::-webkit-details-marker{display:none}
+.help-topic summary .icon{width:17px;height:17px;color:var(--soft)}
+.help-topic[open] summary,.help-topic summary:hover{color:var(--accent)}
+.help-topic[open] summary .icon{transform:rotate(180deg)}
+.help-topic p{color:var(--soft);margin:0 20px 4px 0}
+.help-topic a{margin-bottom:13px}
+@media(max-width:860px){
+  .help-topic{font-size:15px}
+  .exercise-status:not(:empty){scroll-margin-bottom:86px}
+}
