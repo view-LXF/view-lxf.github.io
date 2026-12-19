@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="网安灯塔，汇集网络安全资讯、学习资源、防护指南和实用工具。可下载 security-fix，使用 Codex 整理修复工单并核对回归结果。">
+  <meta name="description" content="网安灯塔，提供 VMware Workstation、Wireshark、Docker 等工具的官网与使用文档，汇集网络安全资讯、学习资源、防护指南、实用工具和 security-fix 下载。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>网安灯塔 · 网络安全导航</title>
@@ -53,6 +53,7 @@
       <button class="text-button" id="back">退出搜索</button>
     </div>
     <section aria-label="导航资源" id="grid"></section>
+    <section id="software-index" aria-label="软件工具速查" hidden></section>
     <p id="footnote" class="hint" hidden></p>
     <noscript><p><a class="text-button" href="downloads/security-fix.zip" download>下载 security-fix.zip</a></p>启用 JavaScript 后可浏览其他资源和使用本地工具。</noscript>
   </main>
@@ -60,6 +61,7 @@
     <span>© <span id="year"></span> 网安灯塔</span>
     <button id="about" class="text-button">关于本站</button>
   </footer>
+  <button id="jump-up" class="icon-button" aria-label="返回顶部" title="返回顶部" hidden><svg aria-hidden="true" class="icon"><use href="#i-arrow-up"/></svg></button>
 
   <template id="skill-template">
     <article class="package" aria-labelledby="skill-title">
@@ -98,7 +100,6 @@
         <span>21.9 KiB · 9 个文件</span>
       </div>
     </article>
-    <h2 class="vendor-title">工具官网与官方文档</h2>
   </template>
 
   <dialog id="skill-dialog" aria-labelledby="manual-title">

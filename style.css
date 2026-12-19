@@ -338,7 +338,68 @@ main { flex: 1 }
 .package-actions { grid-area: actions; text-align: center; display: grid; gap: 7px }
 .package-actions a { font-size: 15px; min-height: 45px; padding-inline: 28px; border-radius: 25px; gap: 8px }
 .package-actions span { font-size: 13px; color: var(--muted) }
-.vendor-title { grid-column: 1 / -1; font-size: 17px; margin: 12px 0 0 }
+.mark:is(.mark-vmware,.mark-chrome,.mark-edge,.mark-linux,.mark-git,.mark-php,.mark-python,.mark-apache,.mark-nginx,.mark-nodedotjs,.mark-mysql) {
+  color: var(--ink);
+  background: transparent;
+}
+.mark:is(.mark-vmware,.mark-chrome,.mark-edge,.mark-linux,.mark-git,.mark-php,.mark-python,.mark-apache,.mark-nginx,.mark-nodedotjs,.mark-mysql) .icon {
+  width: 91%;
+  height: 91%;
+}
+.mark-git .icon { color: #ee5030 }
+.mark-php .icon { color: #8189cb }
+.mark-python .icon, .mark-mysql .icon { color: #3380b2 }
+.mark-nodedotjs .icon, .mark-nginx .icon { color: #20a24c }
+.mark-apache .icon { color: #cd4675 }
+.mark-cpu,.mark-hard-drive,.mark-chart-pie,.mark-layers,.mark-database,.mark-monitor-cog,.mark-usb { background: linear-gradient(130deg,#479af8,#535dd3) }
+.mark-monitor-check,.mark-shield-plus,.mark-chart-column,.mark-panels-top-left,.mark-save-drive,.mark-hard-drive-download,.mark-heart-pulse { background: linear-gradient(130deg,#2abbbd,#0c9387) }
+.mark-thermometer,.mark-gauge,.mark-coffee,.mark-package-minus,.mark-disc-3 { background: linear-gradient(135deg,#ffab41,#ee642e) }
+.mark-history,.mark-folder-tree,.mark-activity,.mark-package { background: linear-gradient(135deg,#9d83f6,#6946d4) }
+.mark-terminal { background: #213555 }
+.card[data-vendor="vmware"] .name { font-family: Outfit, "Segoe UI", sans-serif; letter-spacing: -.02em; font-weight: 600 }
+.software-card .destination { align-items: flex-start; min-height: 125px; padding-block: 21px 16px }
+.software-card .mark { margin-top: 4px }
+.software-card .name { font-size: 15.5px; line-height: 1.45; margin-right: 11px }
+.software-card .desc { margin-top: 4px }
+.source-kind { display: inline-flex; align-items: center; gap: 3px; margin-top: 10px; color: var(--accent); font-size: 12px }
+.source-kind .icon { width: 13px; height: 13px }
+.library-header, .section-heading { grid-column: 1 / -1 }
+.library-header { scroll-margin-top: 15px }
+.library-title { display: flex; align-items: center; gap: 10px; margin: 14px 0 18px }
+.library-title h2 { font-size: 21px; letter-spacing: .01em }
+.library-title .total { font-size: 13px; color: var(--muted) }
+.library-title .text-button { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px }
+.filters { display: flex; flex-wrap: wrap; gap: 9px }
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--tab);
+}
+.filter span { color: var(--muted); font: 450 13px Outfit,sans-serif }
+.filter:hover, .filter[aria-pressed=true] { border-color: #699ef4aa; color: var(--accent); background: var(--soft) }
+.filter[aria-pressed=true] { font-weight: 600 }
+.filter[aria-pressed=true] span { color: inherit }
+.section-heading { font-size: 17px; display: flex; align-items: center; gap: 8px; margin: 13px 0 0 }
+.section-heading .icon, .index-label .icon { color: var(--accent) }
+#software-index { margin-top: 34px }
+.index-rows { background: var(--panel); padding: 0 22px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow) }
+.index-row { display: grid; grid-template-columns: 165px 1fr; gap: 10px; align-items: start; padding: 15px 0 }
+.index-row + .index-row { border-top: 1px solid var(--line) }
+.index-label, .index-links { display: flex; align-items: center }
+.index-label { font-weight: 600; font-size: 15px; gap: 9px; min-height: 32px }
+.index-links { flex-wrap: wrap; gap: 2px 25px; color: var(--tab); font-size: 14px }
+.index-links a { line-height: 32px; white-space: nowrap }
+.index-label:hover, .index-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+#jump-up { z-index: 2; position: fixed; bottom: 25px; right: 17px; color: var(--accent); background: var(--panel); box-shadow: 0 2px 12px #24457222; border: 1px solid var(--line) }
 #skill-dialog { width: min(550px,92vw) }
 .install-steps { margin: 0; padding-left: 1.55em }
 .install-steps li + li { margin-top: 8px }
@@ -440,6 +501,11 @@ p:empty { display: none }
   .destination { padding: 17px 10px 17px 16px; gap: 12px; min-height: 98px }
   .mark { height: 38px; width: 38px }
   .category { padding: 0 11px }
+  .software-card .name { font-size: 15px; margin-right: 12px }
+  .filters { gap: 6px }
+  .filter { padding: 0 9px; gap: 5px }
+  .index-row { grid-template-columns: 147px 1fr }
+  .card[data-vendor="vmware"] .name { font-size: 15px; margin-right: 12px }
 }
 @media (max-width: 1080px) {
   #grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
@@ -451,6 +517,8 @@ p:empty { display: none }
   #go { height: 44px; width: 44px }
   .topbar { top: 16px; width: 92% }
   .wordmark { font-size: 21px }
+  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+  .index-links { gap: 2px 19px }
 }
 @media (max-width: 880px) {
   .category { flex-direction: column; padding: 10px 8px; gap: 4px; border-radius: 14px }
@@ -463,6 +531,8 @@ p:empty { display: none }
   .name { font-size: 16px }
   .package { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 36px 20px 18px }
   .package-actions a { padding-inline: 18px }
+  .index-row { display: flex; flex-direction: column; gap: 3px }
+  .index-links { padding-left: 26px }
 }
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 32px) }
@@ -491,6 +561,7 @@ p:empty { display: none }
   .destination { align-items: start; flex-direction: column; min-height: 128px; padding: 15px 13px; gap: 11px }
   .mark { width: 33px; height: 33px; font-size: 13px; border-radius: 9px }
   .name { margin-right: 0; font-size: 15px }
+  .card[data-vendor="vmware"] .name { font-size: 14px; margin-right: 0 }
   .desc { margin-top: 4px; font-size: 12px }
   .favorite { width: 40px; height: 40px; top: 2px; right: 2px }
   .favorite .icon { width: 17px; height: 17px }
@@ -509,7 +580,24 @@ p:empty { display: none }
   .package-actions span { font-size: 12px }
   .package-links { justify-content: center; gap: 0 18px }
   .package-links button { min-height: 40px }
-  .vendor-title { font-size: 16px; margin: 12px 0 3px }
+  .library-title { gap: 7px; margin: 12px 0 }
+  .library-title h2 { font-size: 18px }
+  .library-title .total { font-size: 12px }
+  .library-title .text-button { font-size: 13px }
+  .section-heading { font-size: 16px; margin: 12px 0 3px }
+  .filters { gap: 6px }
+  .filter { flex-direction: column; padding: 6px 0; gap: 1px; min-height: 47px; font-size: 12px }
+  .filter span { font-size: 12px }
+  #software-index { margin-top: 24px }
+  .index-rows { padding: 0 15px }
+  .index-row { padding: 12px 0 }
+  .index-links { gap: 0 15px; padding-left: 0; font-size: 13px }
+  .index-links a { line-height: 35px }
+  .software-card .destination { padding: 15px 12px; gap: 9px }
+  .software-card .mark { margin-top: 0 }
+  .software-card .name { margin-right: 0; font-size: 14px }
+  .source-kind { margin-top: 8px }
+  #jump-up { right: 9px; bottom: 13px; width: 36px; height: 36px }
   dialog { padding: 22px 18px }
   .field :is(input, textarea, select) { font-size: 16px }
   .primary, .secondary { padding: 10px 14px }
@@ -524,6 +612,11 @@ p:empty { display: none }
   .destination { padding: 12px 10px }
   .desc { text-wrap: balance }
   #clock { font-size: 52px }
+  .filter { font-size: 11px; border-radius: 9px }
+  .software-card .destination { padding: 12px 10px }
+  .library-title .text-button { font-size: 12px; gap: 3px }
+  .library-title h2 { font-size: 16px }
+  .card[data-vendor="vmware"] .name { font-size: 13px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }

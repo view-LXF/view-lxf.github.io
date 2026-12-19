@@ -6,10 +6,12 @@
   const labels = new Map(catalog.groups.map(([id, name]) => [id, name]));
   for (const [group] of catalog.groups) {
     if (group === 'featured' || group === 'saved') continue;
-    for (const [id, name, desc, mark, url, tags = ''] of catalog[group]) {
-      items.set(id, { id, name, desc, mark, url, tags, group });
+    for (const [id, name, desc, mark, url, tags = '', section, source] of catalog[group]) {
+      items.set(id, { id, name, desc, mark, url, tags, group, section, source });
     }
   }
+  const vendors = [...items.values()].filter(item => item.section);
+  const collection = new Map(catalog.software.map(({id}) => [id, vendors.filter(item => item.section === id)]));
 
   const toast = $('toast');
   let noticeTimer;
@@ -104,7 +106,7 @@
     globe: 'globe', hash: 'file-check-2', json: 'braces', time: 'clock-3', text: 'text-cursor-input',
     personal: 'link', aws: 'cloud', mdn: 'mdnwebdocs', skill: 'package-check',
     defender: 'shield-half', firewall: 'brick-wall', disk: 'lock-keyhole',
-    everything: 'folder-search', events: 'file-clock'
+    everything: 'folder-search', events: 'file-clock', 'save-drive': 'hard-drive-download', vmware: 'workstation'
   };
   function logo(mark) {
     const logo = element('span', 'mark mark-' + mark);
@@ -117,8 +119,14 @@
   const query = $('query');
   const engine = $('engine');
   const grid = $('grid');
-  const downloadHash = '#downloads';
-  let current = location.hash === downloadHash ? 'downloads' : 'featured';
+  const onLibrary = () => /^#downloads(?:\/|$)/.test(location.hash);
+  const activeSection = () => {
+    const path = location.hash.split('/')[1];
+    return collection.has(path) ? path : '';
+  };
+  let current = onLibrary() ? 'downloads' : 'featured';
+  const searchPrompt = '搜索 ' + items.size + ' 项工具与资源';
+  query.placeholder = searchPrompt;
   const archiveDigest = '6d7a990dea6a933d9695e6c802411214610244c24b65ad3ec5700f2942cd7772';
   for (const [id, name, symbol] of catalog.groups) {
     const button = element('button', 'category', name);
@@ -127,19 +135,29 @@
     button.onclick = () => selectCategory(id);
     $('categories').append(button);
   }
-  function selectCategory(id) {
-    if (id === 'downloads' && location.hash !== downloadHash) {
-      history.pushState(null, '', downloadHash);
-    } else if (id !== 'downloads' && location.hash === downloadHash) {
-      history.replaceState(null, '', location.href.split('#')[0]);
-    }
+  function showCategory(id) {
     current = id;
     query.value = '';
     render();
   }
+  function selectCategory(id, section = '') {
+    const hash = section ? '#downloads/' + section : '#downloads';
+    if (id === 'downloads' && location.hash !== hash) {
+      history.pushState(null, '', hash);
+    } else if (id !== 'downloads' && onLibrary()) {
+      history.replaceState(null, '', location.href.split('#')[0]);
+    }
+    showCategory(id);
+  }
   window.addEventListener('hashchange', () => {
-    selectCategory(location.hash === downloadHash ? 'downloads' : 'featured');
+    showCategory(onLibrary() ? 'downloads' : 'featured');
   });
+  function updateJump() { $('jump-up').hidden = window.scrollY < 490; }
+  window.addEventListener('scroll', updateJump, {passive: true});
+  $('jump-up').onclick = () => {
+    window.scrollTo({top: 0});
+    $('categories').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  };
   function favoriteButton(item) {
     const button = element('button', 'icon-button favorite');
     function update() {
@@ -186,8 +204,9 @@
       $('copy-prompt').textContent = '已选中，请手动复制';
     }
   };
-  function card(item) {
+  function card(item, showSource = false) {
     const wrap = element('article', 'card');
+    if (item.section) wrap.dataset.vendor = item.id;
     const link = element(item.url ? 'a' : 'button', 'destination');
     if (item.url) {
       link.href = item.url;
@@ -205,7 +224,13 @@
     const name = element('strong', 'name', item.name);
     if (item.id === 'security-fix') name.append(icon('download'));
     copy.append(name, element('span', 'desc', desc));
-    link.title = item.name + ' · ' + desc;
+    if (showSource && item.source) {
+      const source = element('span', 'source-kind', item.source);
+      source.append(icon('arrow-up-right'));
+      copy.append(source);
+      wrap.classList.add('software-card');
+    }
+    link.title = [item.name, desc, item.source].filter(Boolean).join(' · ');
     link.append(logo(item.mark), copy);
     wrap.append(link);
     if (item.group === 'saved') {
@@ -218,6 +243,92 @@
     } else wrap.append(favoriteButton(item));
     return wrap;
   }
+  function titleRow(text) {
+    const title = element('div', 'library-title');
+    title.append(element('h2', '', text), element('span', 'total', vendors.length + ' 项'));
+    return title;
+  }
+  function openSection(id) {
+    selectCategory('downloads', id);
+    const heading = $('library-header');
+    heading.scrollIntoView({block: 'start'});
+    heading.querySelector('[aria-pressed=true]').focus({preventScroll: true});
+  }
+  function buildIndex() {
+    const index = $('software-index');
+    const title = titleRow('软件工具速查');
+    const more = element('button', 'text-button', '进入下载中心');
+    more.append(icon('arrow-right'));
+    more.onclick = () => openSection('');
+    title.append(more);
+    index.append(title);
+    const rows = element('div', 'index-rows');
+    for (const section of catalog.software) {
+      const line = element('div', 'index-row');
+      const button = element('button', 'index-label', section.name);
+      button.prepend(icon(section.icon));
+      button.title = '查看' + section.name + '分类';
+      button.onclick = () => openSection(section.id);
+      const links = element('div', 'index-links');
+      for (const item of collection.get(section.id)) {
+        const link = element('a', '', item.name);
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.title = item.desc + ' · ' + item.source;
+        links.append(link);
+      }
+      line.append(button, links);
+      rows.append(line);
+    }
+    index.append(rows);
+  }
+  function renderLibrary() {
+    const selected = activeSection();
+    const fragment = document.createDocumentFragment();
+    if (!selected) fragment.append(packagePanel(items.get('security-fix')));
+    const header = element('div', 'library-header');
+    header.id = 'library-header';
+    const title = titleRow('软件工具库');
+    const filters = element('div', 'filters');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', '按用途筛选');
+    const options = [{id: '', name: '全部', count: vendors.length}, ...catalog.software];
+    for (const option of options) {
+      const filter = element('button', 'filter', option.name);
+      filter.append(element('span', '', option.count));
+      filter.dataset.section = option.id;
+      filter.setAttribute('aria-pressed', String(selected === option.id));
+      filter.onclick = () => {
+        const before = header.getBoundingClientRect().top;
+        selectCategory('downloads', option.id);
+        const after = $('library-header').getBoundingClientRect().top;
+        window.scrollBy(0, after - Math.max(12, before));
+        $('library-header').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+      filters.append(filter);
+    }
+    if (selected) {
+      const goSkill = element('button', 'text-button', '下载 security-fix');
+      goSkill.prepend(icon('download'));
+      goSkill.onclick = () => {
+        selectCategory('downloads');
+        $('skill-download').focus({preventScroll:true});
+        document.querySelector('.package').scrollIntoView({block:'nearest'});
+      };
+      title.append(goSkill);
+    }
+    header.append(title, filters);
+    fragment.append(header);
+    for (const section of catalog.software) {
+      if (selected && selected !== section.id) continue;
+      const h3 = element('h3', 'section-heading', section.name);
+      h3.prepend(icon(section.icon));
+      fragment.append(h3, ...collection.get(section.id).map(item => card(item, true)));
+    }
+    grid.replaceChildren(fragment);
+  }
+  buildIndex();
   function empty(isSearch) {
     const block = element('div', 'empty');
     const title = isSearch ? '没有找到相关资源' : '还没有收藏';
@@ -235,7 +346,8 @@
       const terms = words.split(/\s+/);
       matches = [...items.values(), ...personal].filter(item => {
         const searchText = [item.name, item.desc, item.tags, item.url, labels.get(item.group)].join(' ').toLowerCase();
-        return terms.every(term => searchText.includes(term));
+        return terms.every(term => searchText.includes(term) ||
+          searchText.replace(/[\s.-]/g, '').includes(term.replace(/[\s.-]/g, '') || term));
       });
     } else if (current === 'saved') {
       matches = [...personal, ...[...saved].reverse().map(id => items.get(id))];
@@ -253,10 +365,14 @@
     const notes = {saved: '收藏和个人网址仅保存在当前浏览器。', tools: '以下工具均在本地运行，不上传文件或文本。'};
     $('footnote').hidden = !!words || !notes[current] || matches.length === 0;
     $('footnote').textContent = notes[current] || '';
-    grid.replaceChildren(...matches.map(item =>
-      current === 'downloads' && !words && item.id === 'security-fix' ? packagePanel(item) : card(item)
-    ));
-    if (!matches.length) grid.append(empty(!!words));
+    $('software-index').hidden = current !== 'featured' || !!words;
+    if (current === 'downloads' && !words) {
+      renderLibrary();
+    } else {
+      grid.replaceChildren(...matches.map(item => card(item, !!words || current === 'saved')));
+      if (!matches.length) grid.append(empty(!!words));
+    }
+    updateJump();
   }
   function clearSearch() {
     query.value = '';
@@ -273,7 +389,7 @@
   engine.onchange = () => {
     const name = engine.selectedOptions[0].textContent;
     $('provider-name').textContent = name;
-    query.placeholder = engine.value === 'local' ? '搜索网站、工具或关键词' : '使用' + name + '搜索';
+    query.placeholder = engine.value === 'local' ? searchPrompt : '使用' + name + '搜索';
     query.focus();
     render();
   };

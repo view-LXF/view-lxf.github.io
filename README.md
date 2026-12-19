@@ -8,6 +8,20 @@
 
 [访问下载中心](https://view-lxf.github.io/#downloads) · [下载 security-fix.zip](https://view-lxf.github.io/downloads/security-fix.zip)
 
+在首页「软件工具速查」直接打开工具官网，或在下载中心按用途筛选。分类地址可单独分享。
+
+| 分类 | 部分工具 |
+| --- | --- |
+| [虚拟化与容器](https://view-lxf.github.io/#downloads/virtual) | VMware Workstation、Docker Desktop、WSL、kubectl |
+| [网络与浏览器](https://view-lxf.github.io/#downloads/network) | Wireshark、Firefox、Chrome、Edge |
+| [系统防护](https://view-lxf.github.io/#downloads/protection) | Defender、防火墙、BitLocker、文件历史记录 |
+| [日志与诊断](https://view-lxf.github.io/#downloads/diagnostics) | 事件查看器、Process Explorer、WinDbg |
+| [文件与磁盘](https://view-lxf.github.io/#downloads/files) | 7-Zip、DiskGenius、Rufus、Ventoy |
+| [开发环境](https://view-lxf.github.io/#downloads/development) | Python、Java JDK、Git、PowerShell |
+| [部署与维护](https://view-lxf.github.io/#downloads/maintenance) | phpStudy、Navicat Premium、MySQL、NGINX |
+
+## 安全修复与回归验证
+
 **security-fix** 是用于跟进已知安全修复工单的 Codex Skill。它可以对照 JUnit XML 核实测试结果，记录进度并生成中文交接报告。下载包内含 9 个文件，大小为 22,434 字节。在下载中心点「校验下载文件」可在本机比对 ZIP 原文件。
 
 ```text
@@ -36,6 +50,8 @@
 ```
 
 要在首页推荐某个条目，将它的 ID 加入 `featured` 列表。公开目录只放可公开分享的链接，个人链接可在网页内添加。
+
+软件条目在 `softwareGroups` 中维护，在搜索词后加上“产品官网”“官方下载”或“使用文档”等入口类型。首页索引、分类数量和搜索列表会自动更新。
 
 ## 本地预览
 

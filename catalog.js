@@ -1,31 +1,102 @@
+// 工具分组使用稳定 ID，供分类链接、全站搜索和收藏共用。
+// 条目依次是 ID、名称、用途、图标、官方网站、搜索别名和入口类型。
+const softwareGroups = [
+  ['virtual', '虚拟化与容器', 'boxes', [
+    ['vmware', 'VMware Workstation', '在电脑上运行和管理虚拟机', 'vmware', 'https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion', 'VMware Workstation Pro 虚拟机 VM 虚拟化 博通 Broadcom', '产品官网'],
+    ['docker-desktop', 'Docker Desktop', '管理本地容器、镜像和卷', 'docker', 'https://www.docker.com/products/docker-desktop/', '容器 Docker Compose', '产品官网'],
+    ['wsl', 'WSL', 'Windows 上的 Linux 子系统', 'linux', 'https://learn.microsoft.com/zh-cn/windows/wsl/install', 'WSL2 微软 子系统', '安装文档'],
+    ['kubectl', 'kubectl', 'Kubernetes 集群管理客户端', 'kubernetes', 'https://kubernetes.io/zh-cn/docs/tasks/tools/install-kubectl-windows/', 'k8s 命令行 Windows', '安装文档']
+  ]],
+  ['network', '网络与浏览器', 'globe', [
+    ['wireshark', 'Wireshark', '网络诊断与离线流量分析', 'wireshark', 'https://www.wireshark.org/download.html', '协议 网络分析 PCAP 网络诊断 抓包文件 网络故障排查', '官方下载'],
+    ['firefox-app', 'Firefox 浏览器', '浏览网页与管理跟踪保护', 'firefox', 'https://www.firefox.com/zh-CN/', '火狐 Mozilla 隐私', '产品官网'],
+    ['chrome', 'Google Chrome', '网页兼容性与浏览器调试', 'chrome', 'https://www.google.cn/chrome/', '谷歌浏览器 DevTools', '产品官网'],
+    ['edge', 'Microsoft Edge', '浏览器下载与隐私设置', 'edge', 'https://www.microsoft.com/zh-cn/edge/download', '微软 浏览器', '官方下载']
+  ]],
+  ['protection', '系统防护', 'shield-check', [
+    ['defender', '微软 Defender', '系统防病毒与设备保护', 'defender', 'https://www.microsoft.com/zh-cn/windows/comprehensive-security', 'Microsoft Windows 安全中心 杀毒', '产品官网'],
+    ['firewall', 'Windows 防火墙', '系统防火墙与访问规则', 'firewall', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/network-security/windows-firewall/', '微软 网络防护 firewall', '使用文档'],
+    ['bitlocker', 'BitLocker', 'Windows 驱动器加密指南', 'disk', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/data-protection/bitlocker/', '微软 磁盘 文件保护', '使用文档'],
+    ['smartscreen', 'SmartScreen', '应用和浏览器的信誉保护', 'app-window', 'https://support.microsoft.com/zh-cn/windows/security/windows-security/app-browser-control-in-the-windows-security-app', 'Windows 微软 安全中心', '使用文档'],
+    ['mrt', '微软 MSRT', 'Windows 恶意软件删除工具', 'shield-plus', 'https://www.microsoft.com/zh-cn/download/details.aspx?id=9905', 'MRT Windows 杀毒 清理 微软', '官方下载'],
+    ['tpm', 'TPM 管理', '受信任的平台模块与设备保护', 'cpu', 'https://learn.microsoft.com/zh-cn/windows/security/hardware-security/tpm/trusted-platform-module-overview', 'TPM 可信平台模块 Windows', '使用文档'],
+    ['filehistory', '文件历史记录', '备份和还原文件的历史版本', 'history', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/backup-and-restore-with-file-history', 'File History Windows 恢复 备份', '使用文档'],
+    ['recoverydrive', '恢复驱动器', 'Windows 系统恢复介质', 'save-drive', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/recovery-drive', 'Windows 恢复盘 U盘 备份', '使用文档']
+  ]],
+  ['diagnostics', '日志与诊断', 'activity', [
+    ['eventviewer', '事件查看器', 'Windows 事件日志入门', 'events', 'https://learn.microsoft.com/zh-cn/shows/inside/event-viewer', '微软 Event Viewer Windows 日志', '官方视频'],
+    ['procexp', 'Process Explorer', '查看进程和系统资源占用', 'chart-no-axes-combined', 'https://learn.microsoft.com/zh-cn/sysinternals/downloads/process-explorer', 'Sysinternals 进程管理 procexp', '官方下载'],
+    ['windbg', 'WinDbg', 'Windows 崩溃与蓝屏诊断', 'monitor-cog', 'https://learn.microsoft.com/zh-cn/windows-hardware/drivers/debugger/', '转储 蓝屏 排错 BSOD', '安装文档'],
+    ['bluescreenview', 'BlueScreenView', '整理蓝屏记录与错误代码', 'monitor-x', 'https://www.nirsoft.net/utils/blue_screen_view.html', 'NirSoft BSOD 迷你转储', '产品官网'],
+    ['perfmon', '性能监视器', '跟踪系统负载和性能计数器', 'activity', 'https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/perfmon', 'Windows perfmon 性能监控', '使用文档'],
+    ['hwinfo', 'HWiNFO', '硬件清单与传感器读数', 'circuit-board', 'https://www.hwinfo.com/download/', '硬件检测 设备监控', '官方下载'],
+    ['hwmonitor', 'HWMonitor', '监测温度、电压和风扇转速', 'thermometer', 'https://www.cpuid.com/softwares/hwmonitor.html', 'CPUID 硬件监控', '产品官网'],
+    ['aida64', 'AIDA64', '硬件和系统信息报告', 'monitor-check', 'https://www.aida64.com/downloads', '硬件检测 系统诊断', '官方下载']
+  ]],
+  ['files', '文件与磁盘', 'hard-drive', [
+    ['sevenzip', '7-Zip', '文件压缩、解压与校验', '7zip', 'https://www.7-zip.org/download.html', '7zip 压缩包', '官方下载'],
+    ['everything', 'Everything', '快速找到本机文件与日志', 'everything', 'https://www.voidtools.com/zh-cn/downloads/', '搜索 voidtools 文件检索', '官方下载'],
+    ['diskgenius', 'DiskGenius', '分区管理、数据恢复与备份', 'hard-drive', 'https://www.diskgenius.cn/', '硬盘 恢复 分区工具 DG', '产品官网'],
+    ['crystaldiskinfo', 'CrystalDiskInfo', '查看硬盘健康状态和温度', 'heart-pulse', 'https://crystalmark.info/en/software/crystaldiskinfo/', 'S.M.A.R.T. SSD 机械硬盘', '产品官网'],
+    ['rufus', 'Rufus', '用系统镜像制作启动 U 盘', 'usb', 'https://rufus.ie/zh/', 'USB ISO 启动盘 重装系统', '产品官网'],
+    ['ventoy', 'Ventoy', '多系统镜像启动盘管理', 'disc-3', 'https://www.ventoy.net/cn/index.html', 'USB ISO U盘 多启动', '产品官网'],
+    ['diskmgmt', 'Windows 磁盘管理', '检查分区、卷和驱动器号', 'layers', 'https://support.microsoft.com/zh-cn/windows/experience/storage-filemanagement/disk-management-in-windows', 'diskmgmt Windows 卷', '使用文档'],
+    ['hdtune', 'HD Tune', '硬盘状态与读写性能检查', 'gauge', 'https://www.hdtune.com/download.html', '硬盘检测 性能', '官方下载'],
+    ['wiztree', 'WizTree', '定位占用空间较大的文件', 'folder-tree', 'https://diskanalyzer.com/', '磁盘空间分析 大文件', '产品官网'],
+    ['windirstat', 'WinDirStat', '按目录可视化磁盘空间', 'chart-pie', 'https://windirstat.net/', '文件统计 空间占用', '产品官网'],
+    ['spacesniffer', 'SpaceSniffer', '用矩形树图浏览文件大小', 'panels-top-left', 'https://www.uderzo.it/main_products/space_sniffer/', '文件占用 空间分析', '产品官网'],
+    ['crystaldiskmark', 'CrystalDiskMark', '硬盘与移动存储读写测速', 'chart-column', 'https://crystalmark.info/en/software/crystaldiskmark/', 'SSD 磁盘基准测试', '产品官网']
+  ]],
+  ['development', '开发环境', 'terminal', [
+    ['python', 'Python', 'Windows 解释器与脚本环境', 'python', 'https://www.python.org/downloads/windows/', 'Python3 运行时 日志处理', '官方下载'],
+    ['jdk', 'Java JDK', 'Java 应用开发与运行环境', 'coffee', 'https://www.oracle.com/cn/java/technologies/downloads/', 'Oracle Java开发工具包 JVM', '官方下载'],
+    ['nodejs', 'Node.js', 'JavaScript 运行时与 npm', 'nodedotjs', 'https://nodejs.org/zh-cn/download', 'nodejs JS', '官方下载'],
+    ['git', 'Git', 'Windows 版本管理与协作', 'git', 'https://git-scm.com/install/windows', 'Git for Windows 版本控制', '安装文档'],
+    ['gh', 'GitHub CLI', '从终端管理仓库和发布版本', 'github', 'https://cli.github.com/', 'gh 命令行', '产品官网'],
+    ['powershell', 'PowerShell', '跨平台自动化与本机维护', 'square-terminal', 'https://learn.microsoft.com/zh-cn/powershell/scripting/install/installing-powershell-on-windows', 'pwsh Windows 微软 终端', '安装文档'],
+    ['terminal', 'Windows 终端', '集中使用多个命令行环境', 'terminal', 'https://learn.microsoft.com/zh-cn/windows/terminal/install', 'Windows Terminal WT', '安装文档'],
+    ['winget', 'WinGet', 'Windows 软件包安装和更新', 'package', 'https://learn.microsoft.com/zh-cn/windows/package-manager/winget/', '包管理器', '使用文档']
+  ]],
+  ['maintenance', '部署与维护', 'server', [
+    ['phpstudy', 'phpStudy', '本地 Web 开发环境管理', 'panels-top-left', 'https://www.xp.cn/', '小皮面板 PHP', '产品官网'],
+    ['mysql', 'MySQL', '关系型数据库社区版', 'mysql', 'https://dev.mysql.com/downloads/mysql/', 'MySQL Community Server', '官方下载'],
+    ['navicat', 'Navicat Premium', '多种数据库的图形化管理', 'database', 'https://www.navicat.com/cht/download/navicat-premium', '数据库 SQL', '官方试用版'],
+    ['btpanel', '宝塔面板', '网站、数据库与服务器维护', 'server', 'https://docs.bt.cn/getting-started/quick-installation-of-bt-panel/', '宝塔 BT Panel BtSoft 运维', '安装文档'],
+    ['php', 'PHP', '服务端脚本语言和发行版本', 'php', 'https://www.php.net/downloads.php', 'Web 运行环境', '官方下载'],
+    ['httpd', 'Apache HTTPD', 'Web 服务器与版本说明', 'apache', 'https://httpd.apache.org/download.cgi', 'httpd Apache HTTP Server', '官方下载'],
+    ['nginx', 'NGINX', 'Web 服务与反向代理', 'nginx', 'https://nginx.org/en/download.html', 'Web 服务器', '官方下载'],
+    ['dismpp', 'Dism++', 'Windows 系统映像维护', 'settings-2', 'https://github.com/Chuyu-Team/Dism-Multi-language/releases', 'Dism 系统维护 初雨', '项目发布页'],
+    ['geek', 'Geek Uninstaller', '卸载软件与整理残留文件', 'package-minus', 'https://geekuninstaller.com/download', 'Windows 卸载 清理', '官方下载'],
+    ['sfc', '系统文件检查器', '核对和修复 Windows 系统文件', 'file-check-2', 'https://support.microsoft.com/zh-cn/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files', 'SFC 一致性 文件完整性', '使用文档'],
+    ['msconfig', '系统配置', '查看 Windows 启动与服务配置', 'monitor-cog', 'https://support.microsoft.com/zh-cn/windows/experience/system-configuration-tools-in-windows', 'msconfig 系统工具', '使用文档'],
+    ['windows-update', 'Windows 更新', '系统安全更新和补丁安装', 'windows', 'https://support.microsoft.com/zh-CN/Windows/Deployment/Updates-Lifecycle/install-windows-updates', '微软 补丁维护 Windows Update', '使用文档']
+  ]]
+];
+
 // 按分类维护条目。收藏使用唯一 id 关联，修改名称或网址时请保留 id。
 window.directory = {
+  software: softwareGroups.map(([id, name, icon, rows]) => ({id, name, icon, count: rows.length})),
   featured: [
-    'security-fix', 'secrss', 'cloudflare', 'github',
-    'mslearn', 'mdn', 'tc260', 'google',
-    'k8s', 'firefox', 'cncert', 'apple'
+    'security-fix', 'vmware', 'wireshark', 'docker-desktop',
+    'cncert', 'secrss', 'cloudflare', 'github',
+    'mslearn', 'mdn', 'tc260', 'apple'
   ],
   groups: [
     ['featured', '常用推荐', 'layout-grid'],
+    ['downloads', '下载中心', 'download'],
     ['news', '安全资讯', 'newspaper'],
     ['learn', '学习资源', 'graduation-cap'],
     ['defense', '防护指南', 'shield-check'],
     ['standards', '标准规范', 'book-open'],
     ['tools', '实用工具', 'wrench'],
-    ['downloads', '下载中心', 'download'],
     ['saved', '我的收藏', 'star']
   ],
   // id、名称、简介、图标、网址、搜索关键词（可选）
   downloads: [
     ['security-fix', 'security-fix', '安全修复与回归验证 Skill', 'skill', null, 'Codex 下载 ZIP 项目 工单 JUnit XML 测试 Python 台账 报告 安装 安全修复 技能'],
-    ['wireshark', 'Wireshark', '网络诊断与离线流量分析', 'wireshark', 'https://www.wireshark.org/', '协议 网络分析 软件官网'],
-    ['sevenzip', '7-Zip', '文件压缩、解压与校验', '7zip', 'https://www.7-zip.org/', '7zip 压缩包 软件官网'],
-    ['firefox-app', 'Firefox 浏览器', '浏览器下载与隐私保护', 'firefox', 'https://www.firefox.com/zh-CN/', '火狐 Mozilla 软件官网'],
-    ['everything', 'Everything', '本机文件和日志快速定位', 'everything', 'https://www.voidtools.com/zh-cn/', '搜索 软件官网'],
-    ['defender', '微软 Defender', '系统防病毒与设备保护', 'defender', 'https://www.microsoft.com/zh-cn/windows/comprehensive-security', 'Microsoft Windows 安全中心 杀毒 防护'],
-    ['firewall', 'Windows 防火墙', '系统防火墙与访问规则', 'firewall', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/network-security/windows-firewall/', '微软 网络防护'],
-    ['bitlocker', 'BitLocker', 'Windows 驱动器加密指南', 'disk', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/data-protection/bitlocker/', '微软 磁盘 文件保护'],
-    ['eventviewer', '事件查看器', 'Windows 事件日志入门', 'events', 'https://learn.microsoft.com/zh-cn/shows/inside/event-viewer', '微软 Event Viewer Windows 日志']
+    ...softwareGroups.flatMap(([group, label, , entries]) =>
+      entries.map(([id, name, desc, mark, url, tags, source]) =>
+        [id, name, desc, mark, url, tags + ' ' + label + ' 工具 软件 官网 ' + source, group, source]))
   ],
   news: [
     ['cncert', 'CNCERT', '国家互联网应急中心周报', 'shield', 'https://www.cert.org.cn/portal/tsbg/aqbg/zb/A001002002001index_1.htm', '安全报告 中国 应急响应 安全周报'],
