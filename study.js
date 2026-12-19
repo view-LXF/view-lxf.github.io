@@ -1,58 +1,52 @@
 (() => {
   'use strict';
-  const { $, el, icon, anchor, notify, read: list, write, fileRow, pdf, showNav } = window.beacon;
+  const { $, el, icon, anchor, notify, read, updateBookmark, download, fileRow } = window.beacon;
   const { tracks, lessons } = window.academy;
+  const manuals = window.manual;
   const byId = new Map(lessons.map(l => [l.id, l]));
   const KEY = 'beacon.lessons';
-  let current;
-  function number(n) { return String(n).padStart(2, '0'); }
-  function temporary() { $('storage-note').textContent = '浏览器存储不可用，进度仅本页有效'; }
-  function read() {
-    try {
-      const list = JSON.parse(localStorage.getItem(KEY));
-      if (Array.isArray(list)) return new Set(list.filter(id => byId.has(id)));
-    } catch (err) { if (!(err instanceof SyntaxError)) temporary(); }
-    return new Set();
-  }
-  let done = read();
+  let current, done, project;
+  const number=n=>String(n).padStart(2,'0');
+  const completed=()=>new Set(read('lessons').filter(id=>byId.has(id)));
+  function temporary(){notify('浏览器存储不可用，本次进度未保存');}
   function progress() {
-    const {track, id} = current;
-    $('progress').max = lessons.length;
-    $('progress').value = done.size;
-    $('summary').textContent = done.size === lessons.length ? '已完成全部 ' + done.size + ' 课' :
-      '已完成 ' + done.size + ' / ' + lessons.length + ' 课';
-    $('track-score').textContent = track.lessons.filter(l => done.has(l.id)).length + ' / ' + track.lessons.length;
-    $('passed').hidden = !done.has(id);
-    $('reset').disabled = !done.size;
-    for (const [i, item] of track.lessons.entries()) {
-      const finished = done.has(item.id);
-      const entry = $('outline').children[i];
-      entry.classList.toggle('finished', finished);
-      entry.setAttribute('aria-label', item.title + (finished ? '，已完成' : ''));
-      entry.firstChild.replaceChildren(finished ? icon('check') : number(i + 1));
-
-    }
+    $('passed').hidden=!!project||!done.has(current.id);
   }
-  function showOutline() {
-    const {track, id} = current;
-    $('track-title').textContent = track.name;
-    for (const tab of $('tracks').children) {
-      if (tab.hash === '#' + track.id) tab.setAttribute('aria-current','page');
-      else tab.removeAttribute('aria-current');
-    }
-    $('outline').replaceChildren();
-
-    for (const item of track.lessons) {
-      const lesson = anchor(item.title, '#' + item.id, 'chapter');
-      lesson.prepend(el('span', 'chapter-number'));
-      if (item.id === id) lesson.setAttribute('aria-current','page');
-      $('outline').append(lesson);
-
-    }
-
+  function refresh(reset=false){
+    done=completed();
+    if(!current&&!project)return;
     progress();
+    updateBookmark($('bookmark-lesson'),project?'manual-'+project.key:'lesson-'+current.id,project?.title||current.title);
+    if(reset && !project)quiz();
   }
-
+  function outline(){
+    const body=$('outline');
+    body.replaceChildren();
+    const chapter=(name,url,active,i,passed=false)=>{
+      const link=anchor(name,url,'chapter');
+      const num=el('span','chapter-number',number(i+1));
+      if(passed)num.replaceChildren(icon('check'));
+      link.prepend(num);
+      if(active)link.setAttribute('aria-current','page');
+      link.onclick=()=>$('outline-dialog').close();
+      body.append(link);
+    };
+    for(const track of tracks){
+      body.append(el('h3','',track.name));
+      track.lessons.forEach((l,i)=>chapter(l.title,'#lesson/'+l.id,current?.id===l.id,i,done.has(l.id)));
+    }
+    body.append(el('h3','','项目文档'));
+    manuals.forEach((doc,i)=>chapter(doc.title,'#skill/'+doc.key,doc===project,i));
+    $('outline-dialog').showModal();
+    const active=body.querySelector('[aria-current]');
+    active?.focus({preventScroll:true});
+    active?.scrollIntoView({block:'center'});
+  }
+  $('outline-toggle').onclick=outline;
+  $('copy-link').onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.href);notify('已复制本篇链接');}
+    catch{notify('可在地址栏复制本篇链接');}
+  };
   function quiz() {
     const [question, choices, correct, explanation] = current.quiz;
     const options = $('choices');
@@ -78,6 +72,7 @@
         feedback.replaceChildren(el('strong', '', passed ? '回答正确' : '再想一想'), el('p', '', explanation));
         if (passed) {
           $('retry').hidden = false;
+          done=completed();
           done.add(current.id);
           try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { temporary(); }
           progress();
@@ -98,10 +93,8 @@
   $('show-answer').onclick = () => reveal($('answer').hidden);
 
   function materials() {
-    const {id, app, files, sample, command, refs, track} = current;
-    $('pdf').href=pdf(id);
-    $('pdf').download=current.title+'.pdf';
-    $('pdf').title='下载本课 PDF';
+    const {id, app, files, sample, command, refs} = current;
+    $('pdf').href='#pdf/'+id;
     $('resources').replaceChildren();
     if (app) {
       const link = anchor(refs[0][0],refs[0][1],'primary');
@@ -113,7 +106,7 @@
     $('sample').replaceChildren();
     if (sample) {
       const [label,content]=sample;
-      $('sample').append(el('h3','',label),el('code','',content));
+      $('sample').append(el('h2','',label),el('code','',content));
       if (/^[0-9a-f]{64}$/.test(content)) {
         const launch=el('button','text-button','打开文件校验');
         launch.prepend(icon('file-check-2'));
@@ -122,110 +115,68 @@
       }
     }
     $('command').replaceChildren();
-    if (command) $('command').append(el('h3','','可选练习 · Python 3.9 或更高版本'),el('code','',command));
+    if (command) $('command').append(el('h2','','可选练习 · Python 3.9 或更高版本'),el('code','',command));
     $('references').replaceChildren(...refs.map(([name,url])=>{
-      const link=anchor(name,url);
+      const link=anchor(name,url==='./#downloads'?'#skill/overview':url);
       link.append(icon(url.startsWith('https:')?'arrow-up-right':'chevron-right'));
       return link;
     }));
-    const seq=track.lessons;
-    $('related-lessons').replaceChildren(...[1,2].map(n=>{
-      const next=seq[(current.index+n)%seq.length];
-      const link=anchor(next.title,'#'+next.id);
-      link.append(icon('chevron-right'));
+  }
+  function pager(){
+    const list=project?manuals:lessons;
+    const at=list.indexOf(project||current);
+    const endpoint=project?'#learn/project':'#learn';
+    function next(doc,up){
+      const url=doc?project?'#skill/'+doc.key:'#lesson/'+doc.id:endpoint;
+      const link=anchor('',url,'page-link');
+      const label=el('small','',up?'上一篇':'下一篇');
+      if(up)label.prepend(icon('arrow-left'));else label.append(icon('arrow-right'));
+      link.append(label,el('span','',doc?doc.title:project?'项目文档':'学习文库'));
       return link;
-    }));
-    const narrow=matchMedia('(max-width:1120px)').matches;
-    if (narrow) $('resources').after($('lesson-files'));
-    else $('reference-panel').prepend($('lesson-files'));
-    showBookmark();
+    }
+    $('pager').replaceChildren(next(list[at-1],true),next(list[at+1],false));
   }
-  function showBookmark(){
-    const status=list('saved').includes('lesson-'+current.id);
-    const toggle=$('bookmark-lesson');
-    toggle.setAttribute('aria-pressed',String(status));
-    toggle.title=status?'取消收藏':'收藏本课';
-    toggle.setAttribute('aria-label',toggle.title);
+  function showProject(){
+    $('position').textContent='项目文档　/　security-fix';
+    $('lesson-title').textContent=project.full;
+    const bar=el('div','manual-actions');
+    const how=el('button','secondary','安装与使用');
+    how.onclick=()=>window.openSkillGuide();
+    const pack=download('security-fix.zip','downloads/security-fix.zip','下载 ZIP','text-button');
+    bar.append(how,pack);
+    const copy=el('div','markdown');
+    // Static, reviewed HTML from the same release as the downloadable package.
+    copy.innerHTML=project.html;
+    $('manual-copy').replaceChildren(bar,copy);
   }
-  $('bookmark-lesson').onclick=()=>{
-    const id='lesson-'+current.id;
-    const saved=new Set(list('saved'));
-    const remove=saved.delete(id);
-    if (!remove) saved.add(id);
-    if (write('saved',JSON.stringify([...saved]))) notify(remove?'已取消收藏':'已加入我的收藏');
-    showBookmark();
-  };
-  $('copy-link').onclick=async()=>{
-    try { await navigator.clipboard.writeText(location.href); notify('已复制本课链接'); }
-    catch { notify('可在地址栏复制本课链接'); }
-  };
-  $('article-menu').onclick=showNav;
-  matchMedia('(max-width:1120px)').addEventListener('change',()=>materials());
-  function pageNav() {
-    const index = lessons.indexOf(current);
-    const prev = lessons[index-1];
-    const next = lessons[index+1];
-    const left = anchor(prev ? '上一课' : '全部课程', prev ? '#' + prev.id : './#learn', 'text-button');
-    const right = anchor(next ? '下一课' : '回到目录', next ? '#' + next.id : './#learn', 'primary');
-    left.prepend(icon('arrow-left'));
-    right.append(icon('arrow-right'));
-    if (prev) left.title = prev.title;
-    if (next) right.title = next.title;
-    $('pager').replaceChildren(left, right);
-  }
-  function render(move) {
-    const key = location.hash.slice(1);
-    const track = tracks.find(t => t.id === key);
-    const start = track ? byId.get(track.lessons[0].id) : lessons.find(item => !done.has(item.id));
-    current = byId.get(key) || start || lessons[0];
-    if (key !== current.id) history.replaceState(null, '', '#' + current.id);
-    showOutline();
-    const practice = current.track.id === 'practice';
-    document.title = current.title + ' · 新手学堂 · 网安灯塔';
-    $('position').textContent = current.track.name + '  /  第 ' + number(current.index + 1) + ' 课';
-    $('lesson-title').textContent = current.title;
-    $('intro').textContent = current.intro;
+  function showCourse(){
+    const practice=current.track.id==='practice';
+    $('position').textContent=current.track.name+'　/　第 '+number(current.index+1)+' 课';
+    $('lesson-title').textContent=current.title;
+    $('intro').textContent=current.intro;
     materials();
-    $('steps').replaceChildren(...current.steps.map(([heading, text]) => {
-      const item = el('li');
-      item.append(el('h3', '', heading), el('p', '', text));
+    $('steps').replaceChildren(...current.steps.map(([heading,text])=>{
+      const item=el('li');
+      item.append(el('h2','',heading),el('p','',text));
       return item;
     }));
-    $('check-title').textContent = practice ? '参考答案' : '完成检查';
-    $('check').textContent = current.check;
-    $('show-answer').hidden = !practice;
+    $('check-title').textContent=practice?'参考答案':'完成检查';
+    $('check').textContent=current.check;
+    $('show-answer').hidden=!practice;
     reveal(!practice);
     quiz();
-    pageNav();
-    if (move) {
-      $('lesson-title').focus({preventScroll:true});
-      window.scrollTo(0,0);
-    }
   }
-  for (const track of tracks) {
-    const tab = anchor(track.name, '#' + track.id, 'track');
-    tab.prepend(icon(track.icon));
-    $('tracks').append(tab);
+  function render(kind,key){
+    project=kind==='skill'?manuals.find(d=>d.key===key):null;
+    current=project?null:byId.get(key);
+    $('manual-copy').hidden=!project;
+    $('course-copy').hidden=!!project;
+    $('pdf').hidden=!!project;
+    if(project)showProject();else showCourse();
+    refresh();
+    pager();
+    document.title=$('lesson-title').textContent+' · 网安灯塔';
+    $('lesson-title').focus({preventScroll:true});
   }
-  $('reset').onclick = () => $('reset-dialog').showModal();
-  $('confirm-reset').onclick = () => {
-    done.clear();
-    try { localStorage.removeItem(KEY); } catch { temporary(); }
-    $('reset-dialog').close();
-    render(true);
-  };
-  window.addEventListener('storage', e => {
-    if (!e.key || e.key === 'beacon.saved') showBookmark();
-    if (!e.key || e.key === KEY) {
-      done = read();
-      progress();
-      if (!done.has(current.id)) quiz();
-    }
-  });
-  window.addEventListener('hashchange', () => {
-    if ($('tool-dialog').open) $('tool-dialog').close();
-    render(true);
-  });
-  window.addEventListener('pageshow',e=>{if(e.persisted){done=read();progress();showBookmark();}});
-  render(false);
+  window.study={render,refresh};
 })();

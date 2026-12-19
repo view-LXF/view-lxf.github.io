@@ -3,8 +3,7 @@
   const get = key => {
     try { return localStorage.getItem('beacon.' + key); } catch { return null; }
   };
-  root.dataset.theme = get('theme') === 'day' ? 'day' : 'night';
-  if (get('narrow') === '1') root.dataset.narrow = 'true';
+  root.dataset.theme = get('theme') === 'night' ? 'night' : 'day';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const navType = performance.getEntriesByType('navigation')[0]?.type;
   let entered = false;

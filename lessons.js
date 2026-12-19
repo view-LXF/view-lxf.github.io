@@ -129,7 +129,7 @@
       files: ['events.csv'],
       sample: ['摘自虚构日志 · UTC', '02:10:00   StudyBackup   WARN   B17   Destination unavailable\n02:10:30   Calendar      INFO   C24   Saved\n02:13:00   StudyBackup   INFO   B17   Copy completed'],
       steps: [
-        ['认出关键列', '用文本编辑器打开 CSV。第一行列名依次是 UTC 时间、来源、级别、任务编号和消息。时间末尾的 Z 表示 UTC，把它换算为北京时间需要加 8 小时。'],
+        ['认出关键列', '打开 events.csv 预览表格。列名依次是 UTC 时间、来源、级别、任务编号和消息。时间末尾的 Z 表示 UTC，把它换算为北京时间需要加 8 小时。'],
         ['只串联同一件事', '先挑出来源为 StudyBackup、编号为 B17 的四条记录。中间那条 C24 属于日历应用，按发生时间相近就归进备份任务会混淆事实。'],
         ['用后续记录解释警告', 'B17 在 02:10 报目标暂不可用，02:12 记录恢复可用，02:13 报复制完成。可以确认应用记录了完成，是否能还原文件还需要另一次验证。']
       ],
@@ -386,9 +386,9 @@
       files: ['results.xml'],
       sample: ['Profile 测试套件', 'tests="4"   failures="0"   errors="0"   skipped="1"\nremove_avatar   →   skipped (Fixture not available)'],
       steps: [
-        ['核对每条结果', '用文本编辑器打开 results.xml。查看四个 testcase 节点。显示名称保存、头像保存、头像读取有通过记录，头像删除 remove_avatar 下有 skipped，原因是测试准备条件未满足。'],
+        ['核对每条结果', '点开 results.xml，查看四个 testcase 节点。显示名称保存、头像保存、头像读取有通过记录，头像删除 remove_avatar 下有 skipped，原因是测试准备条件未满足。'],
         ['对照工单范围', '工单包含删除功能。此次没有执行对应的用例，不能把它算作通过。记录需要补齐的测试数据，请负责人在目标版本上重新运行这条功能用例。'],
-        ['用 security-fix 复核', '也可以下载本站的 security-fix，按下载中心说明解压。将示例 results.xml 复制到含有 SKILL.md 的目录，在这个目录用下方命令查看摘要。统计结果还需要与实际工单范围核对。']
+        ['用 security-fix 复核', '也可以下载本站的 security-fix，按项目文档里的「安装与使用」说明解压。将示例 results.xml 复制到含有 SKILL.md 的目录，在这个目录用下方命令查看摘要。统计结果还需要与实际工单范围核对。']
       ],
       command: 'python scripts/junit.py --summary results.xml',
       check: '建议写成“共 4 项，通过 3 项，失败 0 项，错误 0 项，跳过 1 项。头像删除待复验，暂不关闭工单”。',

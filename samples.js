@@ -64,3 +64,19 @@ window.samples = {
     "text": "note-example.zip\n  └─ notes-v1.txt"
   }
 };
+
+// Readable copies of the two extra documents in the legacy study pack.
+window.legacyText={
+  "old-notes": {
+    "title": "旧版练习说明",
+    "name": "README.txt",
+    "desc": "对应旧版学习手册中的练习。下方文件名沿用旧版写法。",
+    "text": "网安灯塔 · 新手学堂\nhttps://view-lxf.github.io/learn.html\n\n文件全部是虚构示例，用文本编辑器就能看，不用登录，也不用执行程序。\n请先解压到新的空文件夹。核对摘要前别用编辑器重新保存样本。\n\nv1/notes.txt 和 v2/notes.txt\n两场会议的笔记。对比内容和 SHA-256，尝试把旧版恢复到新位置。\nhttps://view-lxf.github.io/learn.html#restore-copy\n\nevents.csv\n找出任务 B17 的开始、警告和完成时刻。时间使用 UTC。\nhttps://view-lxf.github.io/learn.html#event-time\n\nreport.txt\n保留能定位问题的字段，改写一条可分享的求助信息。\nhttps://view-lxf.github.io/learn.html#redact-report\n\nresults.xml\n核对四条回归用例。计算通过和跳过各有几条，标出仍需复验的功能。\nhttps://view-lxf.github.io/learn.html#read-tests\n\nSHA256SUMS.txt\n本包其余文件的 SHA-256。只用于比较内容是否一致，不代表来源可信。\nhttps://view-lxf.github.io/learn.html#hash-check\n"
+  },
+  "old-checks": {
+    "title": "旧版文件校验清单",
+    "name": "SHA256SUMS.txt",
+    "desc": "这份清单对应旧版目录中的文件，含练习说明的摘要。",
+    "text": "bc66d1afdebb07bb10def492b05ed3d237fbef8a0140352b9c067468f2fdcb71  v1/notes.txt\n5fd1ae17b58a9af869d27c7168add1b0563c9dce35429ca83daca97384c78082  v2/notes.txt\n24df9210ac148c23834572ab1d3a55d216c0ee8c68e94c7f2ca1d0ccca360e4f  events.csv\n57bec9ca2cb47321df14688f892bd7ff573ed534415c080720c1ae103cbb75ba  report.txt\n80cab85bc2c95a8394c00ad33df794795076a8265b0994b2f4580ae8e7507dfb  results.xml\ne1adcd7fd9de140fe7f7e0c3d4924597131d7896e816d52b91ecedc6933fc226  README.txt\n"
+  }
+};
