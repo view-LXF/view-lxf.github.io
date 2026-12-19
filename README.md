@@ -1,8 +1,19 @@
 # SECURITY
 
-[学习文库](https://view-lxf.github.io/) · [学习路线](https://view-lxf.github.io/#learn/paths) · [工具导航](https://view-lxf.github.io/#downloads) · [练习文件](https://view-lxf.github.io/#samples) · [参考资料](https://view-lxf.github.io/#reading) · [收藏](https://view-lxf.github.io/#saved)
+[学习文库](https://view-lxf.github.io/) · [学习路线](https://view-lxf.github.io/#learn/paths) · [工具导航](https://view-lxf.github.io/#downloads) · [游戏大厅](https://view-lxf.github.io/#games) · [练习文件](https://view-lxf.github.io/#samples) · [参考资料](https://view-lxf.github.io/#reading) · [收藏](https://view-lxf.github.io/#saved)
 
 SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅读。选「PDF」查看单篇讲义，可放大、选择文字和下载原件。练习文件和项目说明也能单独阅读。
+
+## 游戏大厅
+
+打开[游戏大厅](https://view-lxf.github.io/#games)，点封面或「开始游戏」即可在网页中游玩，无需安装或登录。要换一款游戏，可从片头或暂停菜单返回大厅。
+
+| 在线玩 | 故事与玩法 | 原项目 |
+| --- | --- | --- |
+| [雾港来电 · 潮汐防线](https://view-lxf.github.io/games/breakwater/) | 林澈已经下班，谁还在以她的名字签字？核对港区记录，安排处置，完成六章交班。另有七个训练频道和番外来电。 | [Breakwater-IR](https://github.com/view-LXF/Breakwater-IR) |
+| [断线之前](https://view-lxf.github.io/games/deadair/) | 接通手台，找回五段录音，决定七号闸的命运。游戏收录四种结局。 | [DeadAir](https://github.com/view-LXF/DeadAir) |
+
+两款游戏的进度分别保存在当前浏览器，与 Windows 版的存档相互独立。原项目为私有仓库，打开仓库链接需要相应权限。本站仅部署可在浏览器运行的版本，原项目有更新时需单独更新网页版。
 
 ## 学习路线
 
@@ -74,9 +85,9 @@ SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅�
 
 ## 使用
 
-- 按 `/` 搜索文档正文、练习内容、站点与个人网址，按 `Esc` 清除搜索。也可切换到百度、必应或 Google。
-- 点击星标收藏站点或工具。用「添加网址」添加个人链接，在「我的收藏」里点铅笔编辑或删除。
-- 收藏、个人链接、学习进度和配色使用浏览器的 localStorage，仅保存在本机当前浏览器。清除站点数据会同时删除这些设置。
+- 按 `/` 搜索文档正文、游戏、练习内容、站点与个人网址，按 `Esc` 清除搜索。也可切换到百度、必应或 Google。
+- 点击星标收藏文档、游戏、站点或工具。用「添加网址」添加个人链接，在「我的收藏」里点铅笔编辑或删除。
+- 收藏、个人链接、学习进度、游戏存档和配色使用浏览器的 localStorage，仅保存在本机当前浏览器。清除站点数据会同时删除这些设置。
 - 文件 SHA-256 校验、JSON 格式化、Unix 时间戳转换和文本统计都在浏览器本地执行。单个文件最大 128 MB。
 
 ## 维护导航
@@ -92,6 +103,8 @@ SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅�
 [lessons.js](lessons.js) 提供课程正文、题目、解析和资料链接。每课使用唯一的 `id` 生成可分享地址与收藏记录。安装教程的 `app` 对应软件条目 ID。单页讲义路径为 `downloads/lessons/<id>.pdf`。`files` 数组列出本课用到的样本文件名，文件位于 `downloads/samples/`，预览内容来自 [samples.js](samples.js)。安装答疑的 `faq` 依次保存问题、答复和对应的 `refs` 引用下标。更新课程时请同步更新对应讲义。路线使用 `paths` 中有序的课程 ID，动手练习在 [exercises.js](exercises.js) 中按相同 ID 关联。
 
 [guide.js](guide.js) 收录与发布包一致的项目说明。更新时请仅使用已审核的本地文档，保持站内章节链接有效。旧版的 `learn.html#课程ID` 链接会跳转到对应正文。
+
+[游戏目录](games/lobby.js)维护游戏名、简介、仓库地址和进度提示。两个游戏分别从 `games/breakwater/` 和 `games/deadair/` 加载，展示文库时不会加载游戏场景和音频。更新版本时请保留目录名及存档键，并同步刷新资源链接中的版本号。
 
 ## 本地预览
 

@@ -37,16 +37,19 @@
     const id='manual-'+doc.key;
     items.set(id,{id,group:'project',name:doc.title,desc:doc.desc,url:'#skill/'+doc.key,tags:'项目文档 security-fix Skill '+doc.key});
   }
-  const titles={learn:'学习文库',downloads:'工具导航',samples:'练习文件',reading:'参考资料',saved:'我的收藏'};
+  groups.set('games',{title:'游戏大厅'});
+  for(const game of window.arcade.entries)items.set(game.id,game);
+  const titles={learn:'学习文库',games:'游戏大厅',downloads:'工具导航',samples:'练习文件',reading:'参考资料',saved:'我的收藏'};
   const pageGroup=id=>['tools','downloads'].includes(id)?'downloads':
     ['reading','news','defense','standards'].includes(id)?'reading':
-    ['saved','samples'].includes(id)?id:'learn';
+    ['saved','samples','games'].includes(id)?id:'learn';
   const filters={
     learn:[['','全部'],['paths','学习路线'], ...tracks.map(t=>[t.id,t.name]),['project','项目文档']],
     reading:[['reading','延伸阅读'],['news','安全资讯'],['defense','防护指南'],['standards','标准规范']],
     downloads:[['downloads','软件目录'],['tools','实用工具']],
     samples:[['','全部'],['notes','笔记'],['records','日志与报告'],['lists','配置清单'],['archive','解压示例']],
-    saved:[['','全部'],['docs','文档'],['links','网址']]
+    games:[],
+    saved:[['','全部'],['docs','文档'],['links','网址'],['games','游戏']]
   };
   let current='learn',section='',page='learn',done,saved,personal;
   let activeIndex=true,previousIndex='#learn';
@@ -115,6 +118,8 @@
       buttons.append(download('security-fix.zip','downloads/security-fix.zip','ZIP','pdf-link'));
     } else if(guides.has(item.id)) {
       buttons.append(anchor('安装教程','#lesson/'+guides.get(item.id).id,'sub-link'));
+    } else if(item.group==='games'){
+      buttons.append(anchor('开始游戏',url,'sub-link'));
     } else if(item.section){
       buttons.append(el('span','vendor-kind',item.source));
     } else if(item.group==='project'){
@@ -162,7 +167,7 @@
       const savedItems=[...personal,...[...saved].reverse().map(id=>items.get(id)||legacy.get(id))];
       if(!section)return savedItems;
       const isDoc=v=>['project','samples','learn'].includes(v.group);
-      return savedItems.filter(item=>section==='docs'?isDoc(item):!isDoc(item));
+      return savedItems.filter(item=>section==='docs'?isDoc(item):section==='games'?item.group==='games':!isDoc(item)&&item.group!=='games');
     }
     if(current==='learn'){
       if(section==='paths')return [];
@@ -257,6 +262,9 @@
     $('clear').hidden=!query.value;
     $('shortcut').hidden=!!query.value;
     $('go').hidden=engine.value==='local';
+    const inLobby=!searching&&current==='games';
+    $('library').classList.toggle('in-arcade',inLobby);
+    if(inLobby){window.arcade.show(primary,flag);return;}
     const list=el('div','entries');
     const matches=resultSet();
     if(searching){
@@ -274,10 +282,10 @@
     }
     if(!matches.length){
       const empty=el('div','empty');
-      empty.append(el('h2','',searching?'没有匹配的结果':section==='docs'?'还没有收藏文档':section==='links'?'还没有收藏网址':'这里还没有收藏'));
+      empty.append(el('h2','',searching?'没有匹配的结果':section==='docs'?'还没有收藏文档':section==='links'?'还没有收藏网址':section==='games'?'还没有收藏游戏':'这里还没有收藏'));
       empty.append(el('p','',searching?'换个关键词试试，或返回目录浏览。':'点击条目右侧的星标，随时从这里回来。'));
-      const action=el('button','secondary',searching?'清空搜索':section==='docs'?'浏览文库':'添加网址');
-      action.onclick=searching?clearSearch:section==='docs'?()=>location.hash='learn':()=>editLink();
+      const action=el('button','secondary',searching?'清空搜索':section==='docs'?'浏览文库':section==='games'?'浏览游戏':'添加网址');
+      action.onclick=searching?clearSearch:section==='docs'?()=>location.hash='learn':section==='games'?()=>location.hash='games':()=>editLink();
       empty.append(action);
       list.append(empty);
     }
@@ -299,7 +307,7 @@
   engine.onchange=()=>{
     const label=engine.selectedOptions[0].textContent;
     $('provider-name').textContent=label;
-    query.placeholder=engine.value==='local'?'搜索文档、工具和文件':'使用'+label+'搜索';
+    query.placeholder=engine.value==='local'?'搜索文档、工具、游戏和文件':'使用'+label+'搜索';
     render();
     query.focus();
   };
@@ -404,7 +412,7 @@
       markNav('learn');
       $('go-back').href=previousIndex;
       $('go-back').querySelector('span').textContent=path?'返回路线':words()?'返回结果':
-        '返回'+({learn:'文库',downloads:'工具',samples:'练习文件',saved:'收藏',reading:'参考资料'}[page]||'文库');
+        '返回'+({learn:'文库',downloads:'工具',samples:'练习文件',saved:'收藏',reading:'参考资料',games:'游戏大厅'}[page]||'文库');
       window.study.render(kind,key,path,words());
       scrollTo(0,0);
     }else{
@@ -445,7 +453,10 @@
   }
   window.addEventListener('saves-changed',refresh);
   window.addEventListener('lesson-update',refresh);
-  window.addEventListener('storage',e=>{if(['beacon.lessons','beacon.saved','beacon.personal',null].includes(e.key))refresh();});
+  window.addEventListener('storage',e=>{
+    if(['beacon.lessons','beacon.saved','beacon.personal',null].includes(e.key))refresh();
+    else if(page==='games'&&['security.breakwater.v1','flaghunter.deadair.2'].includes(e.key))refresh();
+  });
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
   $('jump-up').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   window.addEventListener('scroll',()=>{$('jump-up').hidden=window.scrollY<580;},{passive:true});

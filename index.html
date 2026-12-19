@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="SECURITY 网络安全学习文库。按路线学习网络基础、工具安装和日常防护，在线完成案例练习，分篇阅读 PDF 与 security-fix 文档。">
+  <meta name="description" content="SECURITY 网络安全学习文库。按路线学习网络基础、工具安装和日常防护，在线体验剧情游戏、完成案例练习，分篇阅读 PDF 与 security-fix 文档。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; worker-src 'self'; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>学习文库 · SECURITY</title>
@@ -12,7 +12,8 @@
   <link rel="preload" href="assets/beacon-serif.woff2?v=6" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=6"></script>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="games/lobby.css?v=7">
   <link rel="stylesheet" href="study.css?v=6">
   <script defer src="assets/icons.js?v=6"></script>
   <script defer src="catalog.js?v=6"></script>
@@ -24,7 +25,8 @@
   <script defer src="viewer.js?v=6"></script>
   <script defer src="exercises.js?v=6"></script>
   <script defer src="study.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
+  <script defer src="games/lobby.js?v=7"></script>
+  <script defer src="app.js?v=7"></script>
 </head>
 <body>
   <script src="intro.js?v=6"></script>
@@ -37,6 +39,7 @@
       <nav id="nav" aria-label="网站导航">
         <a href="#learn">文库</a>
         <a href="#downloads">工具</a>
+        <a href="#games">游戏</a>
         <a href="#samples">练习文件</a>
         <a href="#reading">参考资料</a>
         <a href="#saved">收藏</a>
@@ -62,7 +65,7 @@
           <div class="headline-block"><h1 id="headline">学习文库</h1><a id="continue-mobile" href="#lesson/resume" hidden>继续学习<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
           <form role="search" id="search" autocomplete="off">
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input id="query" type="search" aria-label="搜索文档、工具和文件" placeholder="搜索文档、工具和文件" maxlength="160" spellcheck="false" enterkeyhint="search">
+            <input id="query" type="search" aria-label="搜索文档、工具、游戏和文件" placeholder="搜索文档、工具、游戏和文件" maxlength="160" spellcheck="false" enterkeyhint="search">
             <kbd id="shortcut">/</kbd>
             <button type="button" class="icon-button" id="clear" aria-label="清空搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             <label class="scope"><span id="provider-name">站内</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -212,7 +215,7 @@
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <div class="dialog-head"><h2 id="reset-title">清除学习进度？</h2></div>
     <div class="form-stack">
-      <p>这会清除当前浏览器的课程完成记录。收藏、个人网址和显示模式都会保留。</p>
+      <p>这会清除当前浏览器的课程完成记录。收藏、游戏存档、个人网址和显示模式都会保留。</p>
       <div class="form-actions">
         <button type="button" class="secondary close" autofocus>取消</button>
         <button type="button" class="primary danger" id="confirm-reset">清除进度</button>
@@ -235,7 +238,7 @@
       <p>在「学习路线」按目标选课，也可以直接打开任意一篇。点 PDF 或练习文件名即可预览，右上角可下载原文件。</p>
       <p>动手练习可以反复尝试，离开本课后会重置。答对随堂自测后，本课记为已完成，各条路线共用这份进度。</p>
       <p>按 / 搜索，按 Esc 返回。外部资源通过标有斜箭头的链接打开，使用外部搜索时关键词会发给所选服务。</p>
-      <p>收藏、个人网址、学习进度和显示偏好保存在当前浏览器。清除站点数据会删除这些记录。本地工具在浏览器内运行。</p>
+      <p>收藏、个人网址、游戏存档、学习进度和显示偏好保存在当前浏览器。清除站点数据会删除这些记录。本地工具在浏览器内运行。</p>
       <a href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer">项目与开源许可</a>
     </div>
   </dialog>

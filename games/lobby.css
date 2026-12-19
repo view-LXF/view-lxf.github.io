@@ -1,0 +1,77 @@
+/* The library keeps the site navigation. Each game loads only on demand. */
+.in-arcade .cover{min-height:0;padding:clamp(46px,5vw,74px) 0 38px}
+.in-arcade .etch{display:none}
+.in-arcade .cover-text{width:100%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.in-arcade #headline{margin-bottom:0}
+.in-arcade #search{flex:1}
+.game-library{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.4vw,42px)}
+.game-feature{display:flex;flex-direction:column;min-width:0}
+.game-scene{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;background:#102636;color:#f8f2e4;aspect-ratio:16/9;border-radius:6px}
+.game-scene img,.game-scene::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.75,.3,1)}
+.game-scene::after{content:"";background:linear-gradient(90deg,rgba(1,10,17,.73),rgba(0,11,15,.26) 55%,transparent 77%),linear-gradient(0deg,#020e1945,transparent 42%);z-index:-1}
+.game-scene:hover img,.game-scene:focus-visible img{transform:scale(1.035)}
+.game-photo-text{padding:0 7%;text-shadow:0 2px 12px #0007}
+.game-photo-text h2{font-family:"Songti SC","Noto Serif SC","STSong","SimSun",serif;font-size:clamp(30px,3.4vw,45px);font-weight:700;letter-spacing:.065em;line-height:1.26;margin:15px 0 8px}
+.game-setting{letter-spacing:.08em;font-size:clamp(12px,1.15vw,14px);font-variant-numeric:tabular-nums}
+.game-en{display:block;letter-spacing:.19em;font-size:clamp(10px,1.03vw,13px);font-weight:500}
+.game-setting::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f6a666;margin-right:10px;vertical-align:.15em;box-shadow:0 0 10px #ee9658aa}
+.game-feature:last-child .game-setting::before{background:#8de0d8;box-shadow:0 0 10px #8de0d8aa}
+.game-state{position:absolute;left:7%;bottom:7%;font-size:13px;border-bottom:1px solid currentColor;padding-bottom:1px}
+.game-label,.game-actions,.game-reading,.game-note{display:flex;align-items:center}
+.game-label{gap:15px;color:var(--muted);margin-top:16px;font-size:14px}
+.game-label strong{color:var(--ink);font-size:18px;font-weight:600}
+.game-label .favorite{margin-left:auto;margin-right:-8px}
+.game-label .favorite[aria-pressed=true]{color:var(--hot)}
+.game-summary{flex:1;line-height:1.92;color:var(--soft);font-size:15px;margin:6px 0 24px}
+.game-actions{gap:24px;justify-content:space-between}
+.game-actions .primary{min-height:44px;padding-inline:21px}
+.game-actions .text-button{color:var(--soft);font-weight:400}
+.game-actions .text-button:hover{color:var(--accent)}
+.game-actions .text-button .icon:last-child{width:14px;height:14px;margin-left:-3px}
+.game-note{color:var(--muted);font-size:14px;gap:9px;align-items:flex-start;margin:35px 0 24px;border-top:1px solid var(--rule);padding-top:22px}
+.game-note .icon{width:16px;height:16px;margin-top:4px}
+.game-reading{gap:10px 25px;flex-wrap:wrap}
+.game-reading h2{font-size:15px;font-weight:600}
+.game-reading .text-button{font-weight:400;font-size:14px}
+@media(min-width:721px) and (max-width:940px){
+ #nav{gap:clamp(13px,2vw,19px)}
+ .mast-content{grid-template-columns:auto 1fr auto}
+ .game-label{gap:8px}
+ .game-label strong{font-size:16px}
+ .game-label span{font-size:13px}
+ .game-actions{gap:8px}
+ .game-actions .primary{padding-inline:14px}
+}
+@media(max-width:740px){
+ .game-library{grid-template-columns:1fr;gap:40px}
+ .game-photo-text h2{font-size:clamp(30px,8.4vw,48px);margin:9px 0 5px}
+ .game-label{margin-top:11px;gap:12px}
+ .game-label strong{font-size:17px}
+ .game-summary{margin-top:4px;margin-bottom:18px;font-size:15px}
+ .game-state{font-size:12px}
+ .in-arcade .cover{display:block;margin:0;padding:31px 0 24px}
+ .in-arcade .cover-text{display:grid;grid-template-columns:1fr;gap:14px}
+ .in-arcade #search{width:100%;max-width:none;grid-column:1;grid-row:2;margin-top:0}
+ .game-note{font-size:13px}
+ .game-reading{gap:0 18px}
+ .game-reading h2{width:100%;margin-bottom:4px}
+}
+@media(max-width:480px){
+ #nav{gap:8px}
+ .game-actions{gap:10px}
+}
+@media(max-width:368px){
+ #nav{font-size:13px;gap:6px}
+ .game-label{gap:8px;font-size:12px}
+ .game-actions .primary{padding-inline:12px}
+ .game-label strong{font-size:16px}
+ .game-actions .text-button{font-size:13px;gap:6px}
+}
+@media (max-width:400px){
+ .game-scene:has(.game-state) .game-photo-text{transform:translateY(-8px)}
+ .game-state{bottom:6%;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+ .game-scene img{transition:none}
+ .game-scene:hover img,.game-scene:focus-visible img{transform:none}
+}
