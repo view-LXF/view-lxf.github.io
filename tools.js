@@ -21,7 +21,7 @@
     };
   }
 
-  function hashTool(body) {
+  function hashTool(body, expectedValue) {
     body.innerHTML = `
       <div class="form-stack">
         <p class="hint">文件只在当前浏览器中读取。为避免内存占用过高，单个文件限 128 MB。</p>
@@ -29,9 +29,9 @@
         <label class="field">SHA-256
           <textarea id="hash-value" rows="3" readonly spellcheck="false" placeholder="选好文件后自动计算"></textarea>
         </label>
-        <label class="field">预期校验值（选填）
-          <input id="hash-reference" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴 64 位十六进制校验值进行比对">
-        </label>
+        ${expectedValue
+          ? '<label class="field">发布包校验值<textarea id="hash-reference" rows="3" readonly spellcheck="false"></textarea></label>'
+          : '<label class="field">预期校验值（选填）<input id="hash-reference" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴 64 位十六进制校验值进行比对"></label>'}
         <p class="result" id="hash-match" role="status"></p>
         <div class="form-actions">
           <button type="button" class="primary" id="copy-text" disabled>复制校验值</button>
@@ -45,6 +45,11 @@
     const status = field(body, 'hash-status');
     const copy = field(body, 'copy-text');
     enableCopy(body, digest, status);
+    if (expectedValue) {
+      document.getElementById('tool-title').textContent = '校验 security-fix.zip';
+      body.querySelector('.hint').textContent = '选择下载的 ZIP 原文件，浏览器会在本地比对 SHA-256，不上传文件。';
+      reference.value = expectedValue;
+    }
 
     function compare() {
       const expected = reference.value.trim().toLowerCase();
@@ -242,13 +247,13 @@
     ['count', ['文本统计', countTool]],
   ]);
 
-  window.openLocalTool = id => {
+  window.openLocalTool = (id, expectedValue) => {
     if (!tools.has(id)) return;
     const modal = document.getElementById('tool-dialog');
     const body = document.getElementById('tool-body');
     const [title, render] = tools.get(id);
     document.getElementById('tool-title').textContent = title;
-    render(body);
+    render(body, expectedValue);
     modal.addEventListener('close', () => {
       if (!modal.open) body.replaceChildren();
     }, { once: true });

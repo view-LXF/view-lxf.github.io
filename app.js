@@ -102,7 +102,9 @@
     badge: 'badge-check', library: 'library', scale: 'scale', lock: 'lock-keyhole', list: 'list-checks',
     files: 'files', book: 'book-open', message: 'message-circle-warning', user: 'circle-user-round',
     globe: 'globe', hash: 'file-check-2', json: 'braces', time: 'clock-3', text: 'text-cursor-input',
-    personal: 'link', aws: 'cloud', mdn: 'mdnwebdocs'
+    personal: 'link', aws: 'cloud', mdn: 'mdnwebdocs', skill: 'package-check',
+    defender: 'shield-half', firewall: 'brick-wall', disk: 'lock-keyhole',
+    everything: 'folder-search', events: 'file-clock'
   };
   function logo(mark) {
     const logo = element('span', 'mark mark-' + mark);
@@ -115,7 +117,9 @@
   const query = $('query');
   const engine = $('engine');
   const grid = $('grid');
-  let current = 'featured';
+  const downloadHash = '#downloads';
+  let current = location.hash === downloadHash ? 'downloads' : 'featured';
+  const archiveDigest = '6d7a990dea6a933d9695e6c802411214610244c24b65ad3ec5700f2942cd7772';
   for (const [id, name, symbol] of catalog.groups) {
     const button = element('button', 'category', name);
     button.prepend(icon(symbol));
@@ -124,10 +128,18 @@
     $('categories').append(button);
   }
   function selectCategory(id) {
+    if (id === 'downloads' && location.hash !== downloadHash) {
+      history.pushState(null, '', downloadHash);
+    } else if (id !== 'downloads' && location.hash === downloadHash) {
+      history.replaceState(null, '', location.href.split('#')[0]);
+    }
     current = id;
     query.value = '';
     render();
   }
+  window.addEventListener('hashchange', () => {
+    selectCategory(location.hash === downloadHash ? 'downloads' : 'featured');
+  });
   function favoriteButton(item) {
     const button = element('button', 'icon-button favorite');
     function update() {
@@ -149,6 +161,31 @@
     };
     return button;
   }
+  function packagePanel(item) {
+    const fragment = $('skill-template').content.cloneNode(true);
+    fragment.querySelector('.package').append(favoriteButton(item));
+    fragment.querySelector('#skill-manual').onclick = () => {
+      $('copy-prompt').textContent = '复制';
+      $('skill-dialog').showModal();
+    };
+    fragment.querySelector('#skill-verify').onclick = () => {
+      window.openLocalTool('hash', archiveDigest);
+    };
+    return fragment;
+  }
+  $('copy-prompt').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('example-prompt').textContent);
+      $('copy-prompt').textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents($('example-prompt'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      $('copy-prompt').textContent = '已选中，请手动复制';
+    }
+  };
   function card(item) {
     const wrap = element('article', 'card');
     const link = element(item.url ? 'a' : 'button', 'destination');
@@ -156,10 +193,18 @@
       link.href = item.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+    } else if (item.id === 'security-fix') {
+      link.onclick = () => {
+        selectCategory('downloads');
+        $('skill-download').focus({preventScroll: true});
+        document.querySelector('.package').scrollIntoView({block: 'nearest'});
+      };
     } else link.onclick = () => window.openLocalTool(item.id);
     const copy = element('span', 'copy');
     const desc = item.desc || new URL(item.url).hostname;
-    copy.append(element('strong', 'name', item.name), element('span', 'desc', desc));
+    const name = element('strong', 'name', item.name);
+    if (item.id === 'security-fix') name.append(icon('download'));
+    copy.append(name, element('span', 'desc', desc));
     link.title = item.name + ' · ' + desc;
     link.append(logo(item.mark), copy);
     wrap.append(link);
@@ -208,7 +253,9 @@
     const notes = {saved: '收藏和个人网址仅保存在当前浏览器。', tools: '以下工具均在本地运行，不上传文件或文本。'};
     $('footnote').hidden = !!words || !notes[current] || matches.length === 0;
     $('footnote').textContent = notes[current] || '';
-    grid.replaceChildren(...matches.map(card));
+    grid.replaceChildren(...matches.map(item =>
+      current === 'downloads' && !words && item.id === 'security-fix' ? packagePanel(item) : card(item)
+    ));
     if (!matches.length) grid.append(empty(!!words));
   }
   function clearSearch() {

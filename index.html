@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="网安灯塔，汇集网络安全资讯、学习资源、防护指南、标准规范和实用工具。支持分类搜索、个人收藏和自定义网址。">
+  <meta name="description" content="网安灯塔，汇集网络安全资讯、学习资源、防护指南和实用工具。可下载 security-fix，使用 Codex 整理修复工单并核对回归结果。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>网安灯塔 · 网络安全导航</title>
@@ -54,12 +54,73 @@
     </div>
     <section aria-label="导航资源" id="grid"></section>
     <p id="footnote" class="hint" hidden></p>
-    <noscript>请在浏览器中启用 JavaScript，以便浏览资源和使用本地工具。</noscript>
+    <noscript><p><a class="text-button" href="downloads/security-fix.zip" download>下载 security-fix.zip</a></p>启用 JavaScript 后可浏览其他资源和使用本地工具。</noscript>
   </main>
   <footer class="wrap">
     <span>© <span id="year"></span> 网安灯塔</span>
     <button id="about" class="text-button">关于本站</button>
   </footer>
+
+  <template id="skill-template">
+    <article class="package" aria-labelledby="skill-title">
+      <div class="package-art" aria-hidden="true">
+        <svg viewBox="0 0 108 100" fill="none">
+          <defs>
+            <linearGradient id="folder-fill" x1="0" y1="0" x2="0.4" y2="1">
+              <stop stop-color="#50BDFF"/><stop offset="1" stop-color="#1668ED"/>
+            </linearGradient>
+            <linearGradient id="shield-fill" x1="0" y1="0" x2="0.4" y2="1">
+              <stop stop-color="#47DFCA"/><stop offset="1" stop-color="#09A698"/>
+            </linearGradient>
+          </defs>
+          <path fill="#1460D3" d="M8 27q0-8 8-8h20l10 10h40q7 0 7 7v41H8Z"/>
+          <g transform="rotate(-8 55 40)">
+            <rect x="23" y="10" width="57" height="65" rx="6" fill="white" stroke="#ABCDEE"/>
+            <path stroke="#95BCF9" stroke-width="4" stroke-linecap="round" d="M34 21h24m-24 9h35m-35 9h26"/>
+          </g>
+          <path fill="url(#folder-fill)" d="M5 47q-1-7 7-7h77q8 0 7 8l-5 30q-1 7-9 7H20q-8 0-9-7Z"/>
+          <path d="m33 55-8 7 8 7m14-14 8 7-8 7m-4-17-6 20" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/>
+          <path d="M82 48c5 4 12 7 20 8v11q0 18-20 27-20-9-20-27V56q12-1 20-8Z" stroke="#E5F9FF" stroke-width="3" fill="url(#shield-fill)" stroke-linejoin="round"/>
+          <path d="m73 70 6 6 12-13" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="package-title">
+        <h2 id="skill-title" class="name">security-fix</h2>
+        <span>Codex Skill</span>
+      </div>
+      <p class="package-summary">整理已知安全修复工单，核对 JUnit 测试结果，生成中文交接报告。</p>
+      <div class="package-links">
+        <button class="text-button" id="skill-manual" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#i-book-open"/></svg>安装与使用</button>
+        <button class="text-button" id="skill-verify" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#i-shield-check"/></svg>校验下载文件</button>
+      </div>
+      <div class="package-actions">
+        <a class="primary" href="downloads/security-fix.zip" id="skill-download" download="security-fix.zip" aria-label="下载 security-fix ZIP"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>下载 ZIP</a>
+        <span>21.9 KiB · 9 个文件</span>
+      </div>
+    </article>
+    <h2 class="vendor-title">工具官网与官方文档</h2>
+  </template>
+
+  <dialog id="skill-dialog" aria-labelledby="manual-title">
+    <div class="dialog-head">
+      <h2 id="manual-title">安装与使用 security-fix</h2>
+      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="form-stack information">
+      <p>这个 Skill 用于跟进已有的安全修复工单。随包的 Python 脚本可以核对本地测试报告，记录修复进度。</p>
+      <ol class="install-steps">
+        <li>解压 <strong>security-fix.zip</strong>，检查里面的说明和脚本。</li>
+        <li>把整个 <strong>security-fix</strong> 文件夹放到项目根目录的 <code>.agents/skills/</code> 下。确认文件路径为 <code>.agents/skills/security-fix/SKILL.md</code>。</li>
+        <li>在 Codex 打开这个项目，输入 <code>$security-fix</code>。若列表尚未更新，可重启 Codex。</li>
+      </ol>
+      <div class="sample">
+        <div><strong>试用提示词</strong><button class="text-button" id="copy-prompt">复制</button></div>
+        <p id="example-prompt">请用 $security-fix 对照已知修复工单和本地测试报告，按版本列出通过、失败和待核验项。</p>
+      </div>
+      <p>运行脚本需要 Python 3.9 或更高版本。也可以在解压后的 Skill 目录单独运行 <code>python scripts/junit.py --summary results.xml</code>，将文件名换成你的测试报告路径。</p>
+      <a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener noreferrer">查看 Codex 官方安装说明</a>
+    </div>
+  </dialog>
 
   <dialog id="bookmark-dialog" aria-labelledby="bookmark-title">
     <div class="dialog-head">

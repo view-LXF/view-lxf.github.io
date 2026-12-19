@@ -248,6 +248,7 @@ main { flex: 1 }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.name .icon { display: inline-block; vertical-align: -.13em; width: 1em; height: 1em; margin-left: 7px; color: var(--accent) }
 .desc { display: block; color: var(--muted); margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; text-wrap: pretty }
 .favorite {
   position: absolute;
@@ -302,6 +303,51 @@ main { flex: 1 }
 .mark-book, .mark-user, .mark-scale, .mark-json { background: linear-gradient(135deg,#a685ff,#6943e7) }
 .mark-aws, .mark-files, .mark-text { background: linear-gradient(135deg,#ffb932,#ed7328) }
 .mark-hash, .mark-list { background: linear-gradient(135deg,#31b4f5,#2067cf) }
+.mark-skill, .mark-defender { background: linear-gradient(135deg,#268efa,#174fc9) }
+.mark-everything, .mark-firewall { background: linear-gradient(135deg,#ffad44,#e85d27) }
+.mark-disk { background: linear-gradient(135deg,#0dc7c3,#088eac) }
+.mark-events { background: linear-gradient(135deg,#9398f8,#5156b6) }
+.mark-wireshark, .mark-7zip { background: transparent; color: var(--ink) }
+.mark-wireshark .icon, .mark-7zip .icon { width: 94%; height: 94% }
+.mark-wireshark { color: #1683c0 }
+[data-theme="night"] .mark-wireshark { color: #5bc2fb }
+.package {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  grid-template-areas: "art title actions" "art intro actions" "art links actions";
+  gap: 6px 24px;
+  align-items: center;
+  position: relative;
+  padding: 24px 54px 24px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(108deg,var(--soft),var(--panel) 47%);
+  box-shadow: var(--shadow);
+}
+.package-art { grid-area: art }
+.package-art svg { display: block; filter: drop-shadow(0 5px 8px #004cb922) }
+.package-title { grid-area: title; display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+.package-title h2 { font: 600 26px/1.25 Outfit, "Segoe UI", sans-serif; margin: 0 }
+.package-title span { font: 500 13px/1.55 Outfit,sans-serif; color: var(--accent); padding: 2px 9px; background: var(--soft); border-radius: 7px }
+.package-summary { grid-area: intro; font-size: 14px; color: var(--tab); line-height: 1.7 }
+.package-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 0 22px }
+.package-links button, .package-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 6px }
+.package-links button { font-size: 14px; min-height: 34px }
+.package-links .icon { width: 16px; height: 16px }
+.package-actions { grid-area: actions; text-align: center; display: grid; gap: 7px }
+.package-actions a { font-size: 15px; min-height: 45px; padding-inline: 28px; border-radius: 25px; gap: 8px }
+.package-actions span { font-size: 13px; color: var(--muted) }
+.vendor-title { grid-column: 1 / -1; font-size: 17px; margin: 12px 0 0 }
+#skill-dialog { width: min(550px,92vw) }
+.install-steps { margin: 0; padding-left: 1.55em }
+.install-steps li + li { margin-top: 8px }
+.install-steps li::marker { color: var(--accent); font-weight: 650 }
+.information code { font: 14px/1.7 Consolas, monospace; overflow-wrap: anywhere; color: var(--ink) }
+.sample { padding: 10px 16px 16px; background: var(--page); border-radius: 12px }
+.sample > div { display: flex; align-items: center; justify-content: space-between; min-height: 34px }
+.sample p { overflow-wrap: anywhere }
+.sample button { min-height: 34px }
 .empty {
   text-align: center;
   padding: 42px 10px;
@@ -393,11 +439,11 @@ p:empty { display: none }
   #grid { gap: 14px }
   .destination { padding: 17px 10px 17px 16px; gap: 12px; min-height: 98px }
   .mark { height: 38px; width: 38px }
-  .category { padding: 0 14px }
+  .category { padding: 0 11px }
 }
 @media (max-width: 1080px) {
   #grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-  .category { padding: 0 10px; gap: 6px; font-size: 14px }
+  .category { padding: 0 7px; gap: 6px; font-size: 14px }
   .hero { height: 320px; background-position: 82% center }
   .centerpiece { width: min(680px, 70%) }
   #clock { font-size: 66px }
@@ -407,7 +453,7 @@ p:empty { display: none }
   .wordmark { font-size: 21px }
 }
 @media (max-width: 880px) {
-  .category { flex-direction: column; padding: 10px 13px; gap: 4px; border-radius: 14px }
+  .category { flex-direction: column; padding: 10px 8px; gap: 4px; border-radius: 14px }
   #categories { margin: 20px 0 }
   .centerpiece { width: 72% }
   .hero { height: 310px; background-position: 83% center }
@@ -415,6 +461,8 @@ p:empty { display: none }
   #grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .destination { padding-left: 20px }
   .name { font-size: 16px }
+  .package { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 36px 20px 18px }
+  .package-actions a { padding-inline: 18px }
 }
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 32px) }
@@ -446,6 +494,22 @@ p:empty { display: none }
   .desc { margin-top: 4px; font-size: 12px }
   .favorite { width: 40px; height: 40px; top: 2px; right: 2px }
   .favorite .icon { width: 17px; height: 17px }
+  .package {
+    grid-template-columns: 58px 1fr;
+    grid-template-areas: "art title" "intro intro" "actions actions" "links links";
+    padding: 17px 18px 11px;
+    gap: 10px 12px;
+    background: linear-gradient(150deg,var(--soft),var(--panel) 60%);
+  }
+  .package-title { align-items: start; flex-direction: column; gap: 3px }
+  .package-title h2 { font-size: 23px }
+  .package-title span { padding: 1px 7px; font-size: 12px }
+  .package-summary { line-height: 1.65; color: var(--tab) }
+  .package-actions { margin-top: 5px; gap: 6px }
+  .package-actions span { font-size: 12px }
+  .package-links { justify-content: center; gap: 0 18px }
+  .package-links button { min-height: 40px }
+  .vendor-title { font-size: 16px; margin: 12px 0 3px }
   dialog { padding: 22px 18px }
   .field :is(input, textarea, select) { font-size: 16px }
   .primary, .secondary { padding: 10px 14px }

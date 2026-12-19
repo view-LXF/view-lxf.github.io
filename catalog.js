@@ -1,9 +1,9 @@
 // 按分类维护条目。收藏使用唯一 id 关联，修改名称或网址时请保留 id。
 window.directory = {
   featured: [
-    'cncert', 'secrss', 'cloudflare', 'github',
+    'security-fix', 'secrss', 'cloudflare', 'github',
     'mslearn', 'mdn', 'tc260', 'google',
-    'k8s', 'firefox', 'nist', 'apple'
+    'k8s', 'firefox', 'cncert', 'apple'
   ],
   groups: [
     ['featured', '常用推荐', 'layout-grid'],
@@ -12,9 +12,21 @@ window.directory = {
     ['defense', '防护指南', 'shield-check'],
     ['standards', '标准规范', 'book-open'],
     ['tools', '实用工具', 'wrench'],
+    ['downloads', '下载中心', 'download'],
     ['saved', '我的收藏', 'star']
   ],
   // id、名称、简介、图标、网址、搜索关键词（可选）
+  downloads: [
+    ['security-fix', 'security-fix', '安全修复与回归验证 Skill', 'skill', null, 'Codex 下载 ZIP 项目 工单 JUnit XML 测试 Python 台账 报告 安装 安全修复 技能'],
+    ['wireshark', 'Wireshark', '网络诊断与离线流量分析', 'wireshark', 'https://www.wireshark.org/', '协议 网络分析 软件官网'],
+    ['sevenzip', '7-Zip', '文件压缩、解压与校验', '7zip', 'https://www.7-zip.org/', '7zip 压缩包 软件官网'],
+    ['firefox-app', 'Firefox 浏览器', '浏览器下载与隐私保护', 'firefox', 'https://www.firefox.com/zh-CN/', '火狐 Mozilla 软件官网'],
+    ['everything', 'Everything', '本机文件和日志快速定位', 'everything', 'https://www.voidtools.com/zh-cn/', '搜索 软件官网'],
+    ['defender', '微软 Defender', '系统防病毒与设备保护', 'defender', 'https://www.microsoft.com/zh-cn/windows/comprehensive-security', 'Microsoft Windows 安全中心 杀毒 防护'],
+    ['firewall', 'Windows 防火墙', '系统防火墙与访问规则', 'firewall', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/network-security/windows-firewall/', '微软 网络防护'],
+    ['bitlocker', 'BitLocker', 'Windows 驱动器加密指南', 'disk', 'https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/data-protection/bitlocker/', '微软 磁盘 文件保护'],
+    ['eventviewer', '事件查看器', 'Windows 事件日志入门', 'events', 'https://learn.microsoft.com/zh-cn/shows/inside/event-viewer', '微软 Event Viewer Windows 日志']
+  ],
   news: [
     ['cncert', 'CNCERT', '国家互联网应急中心周报', 'shield', 'https://www.cert.org.cn/portal/tsbg/aqbg/zb/A001002002001index_1.htm', '安全报告 中国 应急响应 安全周报'],
     ['secrss', '安全内参', '网络安全产业与政策动态', 'press', 'https://www.secrss.com/', '行业 新闻'],

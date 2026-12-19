@@ -4,6 +4,22 @@
 
 一个中文网络安全导航站，收录安全资讯、入门课程、防护指南和标准规范。使用原生 HTML、CSS 和 JavaScript，直接由 GitHub Pages 发布。
 
+## 下载中心
+
+[访问下载中心](https://view-lxf.github.io/#downloads) · [下载 security-fix.zip](https://view-lxf.github.io/downloads/security-fix.zip)
+
+**security-fix** 是用于跟进已知安全修复工单的 Codex Skill。它可以对照 JUnit XML 核实测试结果，记录进度并生成中文交接报告。下载包内含 9 个文件，大小为 22,434 字节。在下载中心点「校验下载文件」可在本机比对 ZIP 原文件。
+
+```text
+6d7a990dea6a933d9695e6c802411214610244c24b65ad3ec5700f2942cd7772  security-fix.zip
+```
+
+1. 解压并检查文件，按 [Codex 官方文档](https://developers.openai.com/codex/skills/) 将整个 `security-fix` 目录放入项目的 `.agents/skills/` 下。
+2. 确认存在 `.agents/skills/security-fix/SKILL.md`，在 Codex 中打开该项目，输入 `$security-fix` 调用。
+3. 如需单独统计已有 JUnit 文件，在解压得到的 Skill 目录使用 Python 3.9 或以上版本运行 `python scripts/junit.py --summary results.xml`，把文件名替换成实际路径。
+
+第三方软件入口指向各自官网或官方文档。本站不托管第三方安装包。
+
 ## 使用
 
 - 按 `/` 搜索所有分类和个人网址，按 `Esc` 清除搜索。也可切换到百度、必应或 Google。
