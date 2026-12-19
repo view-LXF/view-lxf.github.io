@@ -1,4 +1,4 @@
-Noto Serif SC subset for 网安灯塔
+Noto Serif SC subset for SECURITY
 © 2017-2023 Adobe (http://www.adobe.com/).
 Font source: Noto Serif SC, v2.02. Modified by subsetting the glyphs and fixing the weight.
 Copyright 2012 Google Inc. All Rights Reserved.

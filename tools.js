@@ -113,7 +113,7 @@
     body.innerHTML = `
       <div class="form-stack">
         <label class="field">JSON 内容
-          <textarea id="json-text" rows="10" spellcheck="false" autocomplete="off" placeholder='粘贴 JSON，例如 {"name":"网安灯塔","items":[1,2]}'></textarea>
+          <textarea id="json-text" rows="10" spellcheck="false" autocomplete="off" placeholder='粘贴 JSON，例如 {"name":"SECURITY","items":[1,2]}'></textarea>
         </label>
         <div class="form-actions">
           <button type="button" class="primary" id="json-pretty">格式化</button>

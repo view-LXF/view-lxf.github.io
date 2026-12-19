@@ -1,8 +1,8 @@
-# 网安灯塔
+# SECURITY
 
 [学习文库](https://view-lxf.github.io/) · [工具导航](https://view-lxf.github.io/#downloads) · [练习文件](https://view-lxf.github.io/#samples) · [参考资料](https://view-lxf.github.io/#reading) · [收藏](https://view-lxf.github.io/#saved)
 
-网安灯塔是一个中文网络安全学习站。打开篇名即可在网页阅读。选「PDF」查看单篇讲义，可放大、选择文字和下载原件。练习文件和项目说明也能单独阅读。
+SECURITY 是一个中文网络安全学习站。打开篇名即可在网页阅读。选「PDF」查看单篇讲义，可放大、选择文字和下载原件。练习文件和项目说明也能单独阅读。
 
 ## 文库
 
@@ -22,7 +22,7 @@
 
 - 在阅读页点「目录」可在 24 课和 4 篇项目文档间跳转。点链接图标复制当前篇的地址。预览文件时，点右上角的下载图标可另存一份。
 - 顶栏的太阳和月亮可随时切换明暗。首次打开默认使用浅色，以后沿用上次选择。网页正文和练习文件跟随主题，PDF 保留原始纸面。
-- 打开网站或刷新时会播放短动画。点击画面或按 Esc 可以跳过。在「更多选项 → 显示设置」中可以关闭动画、重播或清除学习进度。系统选择减少动态效果时会跳过自动播放。
+- 打开网站或刷新时会播放约 3 秒的无声开场动画。点击画面或按 Esc 可以跳过。在「更多选项 → 显示设置」中可以关闭动画、重播或清除学习进度。系统选择减少动态效果时会跳过自动播放。
 
 ## 工具导航
 
@@ -81,6 +81,6 @@
 
 ## 素材与许可
 
-- 网安灯塔标志、海岸线稿和开场动画使用 SVG 与 CSS 绘制。图标来源见[图标声明](assets/NOTICE.txt)。
-- 标题使用 [Noto Serif SC 字形子集](assets/serif-license.txt)，拉丁字母和数字使用 [Outfit](assets/outfit-license.txt)。
+- 盾牌标志和开场动画用 SVG、Canvas 与 CSS 绘制，点阵地球以 [Natural Earth 陆地数据](https://www.naturalearthdata.com/about/terms-of-use/) 为基础，仅显示地形轮廓。图标来源见[图标声明](assets/NOTICE.txt)。
+- 英文站名使用 [Cinzel](assets/cinzel-license.txt)，中文标题使用 [Noto Serif SC 字形子集](assets/serif-license.txt)，正文的拉丁字母和数字使用 [Outfit](assets/outfit-license.txt)。
 - 原版预览使用 [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 6.5.438，遵循 [Apache 2.0 许可](assets/pdfjs-license.txt)。渲染组件与工作线程均由本站托管，打开 PDF 时才加载。

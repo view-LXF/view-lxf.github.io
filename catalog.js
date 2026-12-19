@@ -132,6 +132,7 @@ window.directory = {
     ['identity', '身份保护', '如何防范个人身份被盗用', 'user', 'https://www.cybersecurity.hk/sc/learning-identity-theft.php', '隐私 个人信息']
   ],
   defense: [
+    ['owasp-controls', 'OWASP 安全开发指南', '开发时如何设计访问控制、输入校验和安全配置（英文）', 'shield-check', 'https://top10proactive.owasp.org/', 'Web 应用防护 安全开发 Proactive Controls 访问控制 输入校验'],
     ['github', 'GitHub 安全', '账号保护与双重身份验证', 'github', 'https://docs.github.com/zh/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication', '2FA 账户'],
     ['google', 'Google 安全中心', '账号安全与个人隐私保护', 'google', 'https://safety.google/intl/zh-CN/', '谷歌 账户'],
     ['apple', 'Apple 平台安全', '苹果设备与系统安全指南', 'apple', 'https://support.apple.com/zh-cn/guide/security/secfe0c7d4a5/web', 'iOS macOS iPhone'],

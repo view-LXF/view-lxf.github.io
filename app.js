@@ -302,7 +302,7 @@
     if(!restore)query.value='';
     setPage(true);
     markNav(page);
-    document.title=titles[page]+' · 网安灯塔';
+    document.title=titles[page]+' · SECURITY';
     render();
     window.scrollTo(0,restore?indexY:0);
     if(wantSearch){wantSearch=false;goSearch();}
@@ -466,5 +466,7 @@
     render();
   };
 
-  route();
+  if(document.getElementById('splash')&&/^#(pdf|file)\//.test(location.hash)){
+    window.addEventListener('intro-finished',()=>{if(!underneath)route();},{once:true});
+  }else route();
 })();

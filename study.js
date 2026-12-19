@@ -175,7 +175,7 @@
     if(project)showProject();else showCourse();
     refresh();
     pager();
-    document.title=$('lesson-title').textContent+' · 网安灯塔';
+    document.title=$('lesson-title').textContent+' · SECURITY';
     $('lesson-title').focus({preventScroll:true});
   }
   window.study={render,refresh};

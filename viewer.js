@@ -14,7 +14,7 @@
     $('view-status').hidden=!message;
   }
   function setTitle(title,url,link){
-    document.title=title+' · 网安灯塔';
+    document.title=title+' · SECURITY';
     $('view-title').textContent=title;
     $('view-title').title=title;
     $('view-download').href=url;
@@ -121,18 +121,36 @@
       return '#learn';
     }catch{return '';}
   }
+  async function targetPage(pdfDoc,dest){
+    if(!dest)return 0;
+    try{
+      const resolved=typeof dest==='string'?await pdfDoc.getDestination(dest):dest;
+      const ref=resolved?.[0];
+      if(ref==null)return 0;
+      const index=Number.isInteger(ref)?ref:await pdfDoc.getPageIndex(ref);
+      return index>=0&&index<pdfDoc.numPages?index+1:0;
+    }catch{return 0;}
+  }
   async function links(sheet,view,surface,job){
+    const pdfDoc=doc;
     const list=await sheet.getAnnotations({intent:'display'});
     if(job!==drawing)return;
     for(const annotation of list){
       const url=annotation.url&&sourceLink(annotation.url);
-      if(!url||!annotation.rect)continue;
+      const number=url?0:await targetPage(pdfDoc,annotation.dest);
+      if(job!==drawing)return;
+      if((!url&&!number)||!annotation.rect)continue;
       const [x1,y1,x2,y2]=annotation.rect;
       const [sx,ky,kx,sy,tx,ty]=view.transform;
       const l=x1*sx+y1*kx+tx, t=x1*ky+y1*sy+ty;
       const r=x2*sx+y2*kx+tx, b=x2*ky+y2*sy+ty;
-      const a=anchor('',url,'pdf-annotation');
-      const label=annotation.contentsObj?.str||annotation.titleObj?.str||url;
+      const a=number?el('button','pdf-annotation'):anchor('',url,'pdf-annotation');
+      if(number){
+        a.type='button';
+        a.dataset.page=number;
+        a.onclick=()=>{viewport.focus({preventScroll:true});turn(number);};
+      }
+      const label=number?'跳到第 '+number+' 页':annotation.contentsObj?.str||annotation.titleObj?.str||url;
       a.title=label;
       a.setAttribute('aria-label',label);
       Object.assign(a.style,{left:Math.min(l,r)+'px',top:Math.min(t,b)+'px',width:Math.abs(l-r)+'px',height:Math.abs(t-b)+'px'});
@@ -229,7 +247,7 @@
     viewport.focus({preventScroll:true});
     if(!isPDF){file(key);return;}
     const book=key==='handbook';
-    const url=book?'downloads/study-guide.pdf':pdf(key)+'?v=4';
+    const url=(book?'downloads/study-guide.pdf':pdf(key))+'?v=5';
     setTitle(book?'新手学堂学习手册':byId.get(key).title+' · PDF',url,book?'#learn':'#lesson/'+key);
     status('正在打开 PDF…');
     page=1;
