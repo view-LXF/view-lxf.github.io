@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="网安灯塔，汇集网络安全资讯、学习资源、防护指南、标准规范和实用工具。支持分类搜索、个人收藏和自定义网址。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <title>网安灯塔 · 网络安全导航</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script defer src="assets/icons.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="tools.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <h1><a class="wordmark" href="./" aria-label="网安灯塔首页"><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg>网安灯塔</a></h1>
+      <div class="actions">
+        <a class="icon-button" href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看源码" aria-label="在 GitHub 查看源码"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <button class="icon-button" id="theme" aria-label="切换夜间模式"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" class="add-button" id="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>添加网址</button>
+      </div>
+    </div>
+    <div class="centerpiece">
+      <time id="clock" aria-label="当前时间"></time>
+      <div id="date"></div>
+      <form id="search" role="search" autocomplete="off">
+        <label class="provider">
+          <svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>
+          <span id="provider-name">站内</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          <select id="engine" aria-label="选择搜索范围">
+            <option value="local">站内</option><option value="baidu">百度</option>
+            <option value="bing">必应</option><option value="google">Google</option>
+          </select>
+        </label>
+        <input id="query" type="search" aria-label="搜索资源" maxlength="200" placeholder="搜索网站、工具或关键词" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="icon-button" id="clear" aria-label="清空搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button id="go" type="submit" aria-label="搜索"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav aria-label="资源分类" id="categories"></nav>
+    <div id="results" hidden>
+      <span id="result-count" role="status"></span>
+      <button class="text-button" id="back">退出搜索</button>
+    </div>
+    <section aria-label="导航资源" id="grid"></section>
+    <p id="footnote" class="hint" hidden></p>
+    <noscript>请在浏览器中启用 JavaScript，以便浏览资源和使用本地工具。</noscript>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year"></span> 网安灯塔</span>
+    <button id="about" class="text-button">关于本站</button>
+  </footer>
+
+  <dialog id="bookmark-dialog" aria-labelledby="bookmark-title">
+    <div class="dialog-head">
+      <h2 id="bookmark-title">添加网址</h2>
+      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="bookmark" class="form-stack" autocomplete="off">
+      <label class="field">网站名称<input id="name" required maxlength="35" placeholder="给网站起个名字"></label>
+      <label class="field">网址<input id="address" required type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://example.com"></label>
+      <label class="field">简介（选填）<input id="description" maxlength="60" placeholder="留空时显示域名"></label>
+      <p id="form-error" class="error" role="alert"></p>
+      <p class="hint">网址保存在本浏览器的「我的收藏」中，仅供自己使用。</p>
+      <div class="form-actions">
+        <button type="button" id="remove" class="text-button danger" hidden>删除网址</button>
+        <button type="button" class="secondary close">取消</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <div class="dialog-head"><h2 id="remove-title">删除网址</h2></div>
+    <div class="form-stack">
+      <p id="remove-message"></p>
+      <div class="form-actions">
+        <button type="button" class="secondary close" autofocus>取消</button>
+        <button type="button" id="confirm-remove" class="primary danger">确认删除</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="tool-dialog" aria-labelledby="tool-title">
+    <div class="dialog-head">
+      <h2 id="tool-title"></h2>
+      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="tool-body"></div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-head">
+      <h2 id="about-title">关于网安灯塔</h2>
+      <button class="icon-button close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="form-stack information">
+      <p>这里收集网络安全学习和日常防护资源。点卡片上的星星即可收藏，点「添加网址」可保存自己的链接。</p>
+      <p>按 / 聚焦搜索框，按 Esc 退出搜索。站内搜索会查找所有分类和个人网址。选择其他搜索引擎后，提交的关键词会发给所选服务。</p>
+      <p>收藏、个人网址和显示模式只保存在当前浏览器，不跨设备同步。清除本站数据后会丢失。四个小工具都在本地运行。</p>
+      <a href="https://github.com/view-LXF/view-lxf.github.io" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
